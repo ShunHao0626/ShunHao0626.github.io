@@ -29,7 +29,7 @@ nav a{color:var(--soft);padding:17px 0;border-bottom:2px solid transparent}nav a
 <body>
 <header><nav class="wrap" aria-label="Sections">
  <a class="me" href="#home" data-v="home">Shun Hao Pang</a>
- <a href="#home" data-v="home">Home</a><a href="#research" data-v="research">Research</a><a href="#interactive" data-v="interactive">Interactive</a><a href="#code" data-v="code">Code</a><a href="#experience" data-v="experience">Experience</a><a href="#contact" data-v="contact">Contact</a>
+ <a href="#home" data-v="home">Home</a><a href="#research" data-v="research">Research</a><a href="#interactive" data-v="interactive">Interactive</a><a href="#code" data-v="code">Code</a><a href="#experience" data-v="experience">Experience</a><a href="#life" data-v="life">Life</a><a href="#contact" data-v="contact">Contact</a>
 </nav></header>
 
 <main id="top" style="min-height:calc(100vh - 140px)">
@@ -154,6 +154,16 @@ nav a{color:var(--soft);padding:17px 0;border-bottom:2px solid transparent}nav a
  <dl class="list" id="sk"></dl>
 </div></section>
 
+<section data-view="life" class="band first" id="v-life"><div class="wrap">
+ <h2>Life</h2>
+ <p class="intro">Programmes, labs and the people I have met along the way.</p>
+ <div id="gal" style="columns:2 300px;column-gap:18px"></div>
+</div></section>
+<dialog id="lb" style="border:0;padding:0;background:transparent;max-width:min(96vw,1400px);max-height:94vh;color:var(--ink)">
+ <img id="lbImg" alt="" style="display:block;max-width:100%;max-height:86vh;border-radius:4px">
+ <p id="lbCap" style="margin:10px 2px 0;font-size:14px;color:#cfd3d8"></p>
+</dialog>
+<style>#lb::backdrop{background:rgba(8,9,11,.88)}#gal figure{margin:0 0 18px;break-inside:avoid;cursor:zoom-in}#gal img{width:100%;height:auto;display:block;border-radius:4px;transition:opacity .2s}#gal figure:hover img{opacity:.88}#gal figcaption{font-size:13.5px;color:var(--soft);margin-top:7px}</style>
 <section data-view="contact" class="band first" id="v-contact"><div class="wrap" style="padding-bottom:40px">
  <h2>Contact</h2>
  <p style="margin:14px 0 4px">I am glad to hear from researchers working on two-dimensional materials and semiconductor devices.</p>
@@ -247,8 +257,14 @@ const hon=[["2025 – now","Beijing Government Scholarship (full)"],["2025","Chi
 $('hon').innerHTML=hon.map(h=>`<dt>${h[0]}</dt><dd>${h[1]}</dd>`).join('');
 const sk=[["Fabrication","UV photolithography, e-beam deposition, wire bonding, glovebox processing"],["Characterisation","LT-STM, VSM, SEM, low-temperature magnetotransport"],["Computation","Python (PyTorch), ngspice with BSIM models, VASP, Materials Studio, MATLAB"],["Languages","Mandarin (native), English (fluent), Malay (fluent)"]];
 $('sk').innerHTML=sk.map(h=>`<dt>${h[0]}</dt><dd>${h[1]}</dd>`).join('');
+/* gallery */
+const gal=[["gallery/1.jpg","Group photo at the National University of Singapore summer programme"],["gallery/8.jpg","At NUS, Singapore"],["gallery/2.jpg","With the NbSe₂ STM group at Beijing Institute of Technology"],["gallery/6.jpg","With labmates"],["gallery/5.jpg","Group photo at Tsinghua University"],["gallery/3.jpg","BIT international student summer programme, 2024"],["gallery/4.jpg","With friends"],["gallery/7.jpg","Meeting a visiting speaker after a talk"]];
+$('gal').innerHTML=gal.map((g,i)=>`<figure data-i="${i}"><img src="${g[0]}" alt="${g[1]}" loading="lazy"><figcaption>${g[1]}</figcaption></figure>`).join('');
+const lb=$('lb');
+$('gal').addEventListener('click',e=>{const f=e.target.closest('figure');if(!f)return;const g=gal[+f.dataset.i];$('lbImg').src=g[0];$('lbImg').alt=g[1];$('lbCap').textContent=g[1];try{lb.showModal()}catch{lb.setAttribute('open','')}});
+lb.addEventListener('click',()=>lb.close());
 /* views */
-const views=['home','research','interactive','code','experience','contact'];
+const views=['home','research','interactive','code','experience','life','contact'];
 function route(){const h=location.hash.slice(1),v=views.includes(h)?h:'home';
  document.querySelectorAll('[data-view]').forEach(el=>el.hidden=el.dataset.view!==v);
  document.querySelectorAll('nav a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v&&!a.classList.contains('me')));
