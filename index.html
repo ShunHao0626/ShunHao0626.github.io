@@ -21,17 +21,19 @@ h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:400;margin:0;line-heig
 .wrap{max-width:980px;margin:0 auto;padding:0 22px}
 header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
 nav{display:flex;align-items:center;gap:22px;height:56px;font-size:14px;overflow-x:auto;white-space:nowrap}
-nav a{color:var(--soft)}nav a.me{color:var(--ink);font-weight:600;margin-right:auto}
+nav a{color:var(--soft);padding:17px 0;border-bottom:2px solid transparent}nav a:hover{color:var(--ink);text-decoration:none}nav a.on{color:var(--ink);border-bottom-color:var(--acc2)}nav a.me{color:var(--ink);font-weight:600;margin-right:auto;border:0}
+[data-view][hidden]{display:none!important}[data-view]{animation:fade .35s ease}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}@media(prefers-reduced-motion:reduce){[data-view]{animation:none}}
+.band.first{border-top:0}
 </style>
 </head>
 <body>
 <header><nav class="wrap" aria-label="Sections">
- <a class="me" href="#top">Shun Hao Pang</a>
- <a href="#research">Research</a><a href="#interactive">Interactive</a><a href="#code">Code</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+ <a class="me" href="#home" data-v="home">Shun Hao Pang</a>
+ <a href="#home" data-v="home">Home</a><a href="#research" data-v="research">Research</a><a href="#interactive" data-v="interactive">Interactive</a><a href="#code" data-v="code">Code</a><a href="#experience" data-v="experience">Experience</a><a href="#contact" data-v="contact">Contact</a>
 </nav></header>
 
-<main id="top">
-<section class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:28px 48px;align-items:center;padding-top:64px;padding-bottom:56px">
+<main id="top" style="min-height:calc(100vh - 140px)">
+<section data-view="home" class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:28px 48px;align-items:center;padding-top:64px;padding-bottom:56px">
  <div>
   <h1 style="font-size:clamp(40px,6vw,56px)">Shun Hao Pang</h1>
   <p style="font-family:Newsreader,Georgia,serif;font-size:21px;color:var(--soft);margin:10px 0 26px;line-height:1.35">Materials, interfaces and the devices built on them</p>
@@ -92,19 +94,19 @@ nav a{color:var(--soft)}nav a.me{color:var(--ink);font-weight:600;margin-right:a
 @media(max-width:620px){.proj,.list{grid-template-columns:minmax(0,1fr)}.proj .when{padding-top:0}.list dd{margin-bottom:6px}.bar{grid-template-columns:minmax(0,1fr) 56px}.bar .t{grid-column:1/-1;grid-row:2}}
 </style>
 
-<section class="band" id="news"><div class="wrap">
+<section data-view="home" class="band" id="v-news"><div class="wrap">
  <h2>News</h2>
  <dl class="list" id="newsList" style="margin-top:18px"></dl>
 </div></section>
 
-<section class="band" id="research"><div class="wrap">
+<section data-view="research" class="band first" id="v-research"><div class="wrap">
  <h2>Research</h2>
  <p class="intro">My work so far runs from the material itself, through its interfaces and transport, to the device. Filter by theme to see each project.</p>
  <div class="chips" id="chips" role="group" aria-label="Filter projects by theme"></div>
  <div id="projects"></div>
 </div></section>
 
-<section class="band" id="interactive"><div class="wrap">
+<section data-view="interactive" class="band first" id="v-interactive"><div class="wrap">
  <h2>Interactive</h2>
  <p class="intro">Figures you can explore, built from data and code in my public repositories.</p>
 
@@ -136,13 +138,13 @@ nav a{color:var(--soft)}nav a.me{color:var(--ink);font-weight:600;margin-right:a
  </div>
 </div></section>
 
-<section class="band" id="code"><div class="wrap">
+<section data-view="code" class="band first" id="v-code"><div class="wrap">
  <h2>Code</h2>
  <p class="intro">Selected public repositories. Each one documents its method and what its results can and cannot support.</p>
  <div class="repos" id="repos"></div>
 </div></section>
 
-<section class="band" id="experience"><div class="wrap">
+<section data-view="experience" class="band first" id="v-experience"><div class="wrap">
  <h2>Education and honours</h2>
  <dl class="list" style="margin-top:18px">
   <dt>2023 – 2027</dt><dd>B.Eng. in Materials Science and Engineering, Beijing Institute of Technology (expected June 2027)</dd>
@@ -152,7 +154,7 @@ nav a{color:var(--soft)}nav a.me{color:var(--ink);font-weight:600;margin-right:a
  <dl class="list" id="sk"></dl>
 </div></section>
 
-<section class="band" id="contact"><div class="wrap" style="padding-bottom:40px">
+<section data-view="contact" class="band first" id="v-contact"><div class="wrap" style="padding-bottom:40px">
  <h2>Contact</h2>
  <p style="margin:14px 0 4px">I am glad to hear from researchers working on two-dimensional materials and semiconductor devices.</p>
  <p style="margin:0 0 4px">Email <a href="mailto:shunhaopang040626@gmail.com">shunhaopang040626@gmail.com</a></p>
@@ -245,6 +247,13 @@ const hon=[["2025 – now","Beijing Government Scholarship (full)"],["2025","Chi
 $('hon').innerHTML=hon.map(h=>`<dt>${h[0]}</dt><dd>${h[1]}</dd>`).join('');
 const sk=[["Fabrication","UV photolithography, e-beam deposition, wire bonding, glovebox processing"],["Characterisation","LT-STM, VSM, SEM, low-temperature magnetotransport"],["Computation","Python (PyTorch), ngspice with BSIM models, VASP, Materials Studio, MATLAB"],["Languages","Mandarin (native), English (fluent), Malay (fluent)"]];
 $('sk').innerHTML=sk.map(h=>`<dt>${h[0]}</dt><dd>${h[1]}</dd>`).join('');
+/* views */
+const views=['home','research','interactive','code','experience','contact'];
+function route(){const h=location.hash.slice(1),v=views.includes(h)?h:'home';
+ document.querySelectorAll('[data-view]').forEach(el=>el.hidden=el.dataset.view!==v);
+ document.querySelectorAll('nav a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v&&!a.classList.contains('me')));
+ window.scrollTo(0,0);document.title=v==='home'?'Shun Hao Pang':'Shun Hao Pang · '+v[0].toUpperCase()+v.slice(1)}
+addEventListener('hashchange',route);route();
 }
 </script>
 </body>
