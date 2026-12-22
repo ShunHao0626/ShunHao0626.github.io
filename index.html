@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Shun Hao Pang</title>
-<meta name="claude:search" content="A personal academic website for a materials science undergraduate researcher working on two-dimensional materials, spintronics, semiconductor device modelling and perovskite solar cells. Visitors read about his research, filter projects by theme, explore a twistable moiré bilayer lattice and interactive figures from his open-source code, including degradation-curve clusters, a FinFET surrogate model and a carrier simulator, and find his GitHub repositories. Quiet, journal-like design on white with one muted accent, similar to an al-folio academic homepage.">
+<meta name="claude:search" content="A personal academic website for a materials science undergraduate researcher working on two-dimensional materials, spintronics, semiconductor device modelling and perovskite solar cells. Visitors read about his research, filter projects by theme, explore a twistable moiré bilayer lattice and interactive figures from his open-source code, including degradation-curve clusters, a FinFET surrogate model and a carrier simulator, . Quiet, journal-like design on white with one muted accent, similar to an al-folio academic homepage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -29,7 +29,7 @@ nav a{color:var(--soft);padding:17px 0;border-bottom:2px solid transparent}nav a
 <body>
 <header><nav class="wrap" aria-label="Sections">
  <a class="me" href="#home" data-v="home">Shun Hao Pang</a>
- <a href="#home" data-v="home">Home</a><a href="#research" data-v="research">Research</a><a href="#interactive" data-v="interactive">Interactive</a><a href="#code" data-v="code">Code</a><a href="#experience" data-v="experience">Experience</a><a href="#life" data-v="life">Life</a><a href="#contact" data-v="contact">Contact</a>
+ <a href="#home" data-v="home">Home</a><a href="#research" data-v="research">Research</a><a href="#interactive" data-v="interactive">Interactive</a><a href="#experience" data-v="experience">Experience</a><a href="#life" data-v="life">Life</a><a href="#contact" data-v="contact">Contact</a>
 </nav></header>
 
 <main id="top" style="min-height:calc(100vh - 140px)">
@@ -138,11 +138,6 @@ nav a{color:var(--soft);padding:17px 0;border-bottom:2px solid transparent}nav a
  </div>
 </div></section>
 
-<section data-view="code" class="band first" id="v-code"><div class="wrap">
- <h2>Code</h2>
- <p class="intro">Selected public repositories. Each one documents its method and what its results can and cannot support.</p>
- <div class="repos" id="repos"></div>
-</div></section>
 
 <section data-view="experience" class="band first" id="v-experience"><div class="wrap">
  <h2>Education and honours</h2>
@@ -209,13 +204,13 @@ const news=[["Jul 2026","Took part in Novel Frontiers in Two-Dimensional Quantum
 $('newsList').innerHTML=news.map(n=>`<dt>${n[0]}</dt><dd>${n[1]}</dd>`).join('');
 
 /* projects */
-const themes={all:"All",twod:"2D materials",spin:"Spintronics",dev:"Devices and modelling",pv:"Perovskite photovoltaics",data:"Data and ML"};
+const themes={all:"All",qm:"Quantum materials and spintronics",dev:"Devices and modelling",pv:"Perovskite photovoltaics"};
 const proj=[
- {th:["pv","data"],w:"May 2026 – present",t:"Flexible perovskite solar cells and degradation analysis",o:"Project team leader · Beijing Institute of Technology · Assoc. Prof. Cheng Zhu",p:"I lead a project on flexible inverted p–i–n cells for near-space use, targeting efficiency, bending durability and degradation. Alongside the devices, I built reproducible workflows for literature and experimental stability data and clustered 1,842 curves into four exploratory degradation shapes.",k:"Glovebox processing · J–V characterisation · K-means, SOM, DTW",l:[["See the clusters","#interactive"]]},
- {th:["twod"],w:"Oct 2025 – Sep 2026",t:"Heterophase NbSe₂ heterostructures",o:"Undergraduate researcher · Beijing Institute of Technology · Assoc. Prof. Quanzhen Zhang",p:"I studied lateral and vertically stacked H/T-NbSe₂ heterostructures by low-temperature STM, focusing on phase-dependent structure at the heterointerface. I ran the instrument hands-on, from tip approach and conditioning to constant-current imaging.",k:"LT-STM"},
- {th:["dev","data"],w:"Sep 2025 – Apr 2026",t:"MOSFET model benchmarking and a FinFET surrogate",o:"Remote research assistant · Shanghai Jiao Tong University · Assoc. Prof. Yongfu Li",p:"I integrated FreePDK45, SKY130, GF180MCU and BSIM models into a Python and ngspice benchmark, ran DC, AC, transient and noise analyses, and traced cross-PDK discrepancies. I also trained a neural-network surrogate for FinFET drain current and tested where it fails.",k:"ngspice · BSIM · PyTorch",l:[["spice-model-benchmark","https://github.com/ShunHao0626/spice-model-benchmark"],["finfet-ids-surrogate","https://github.com/ShunHao0626/finfet-ids-surrogate"]]},
- {th:["twod","data"],w:"Jul – Aug 2025",t:"DFT and AI for science on 2D materials",o:"Undergraduate research assistant · University of Science and Technology of China · Prof. Xiaojun Wu",p:"I calculated relaxed structures and band structures of 2D Cr(pyz)₂ and graphene with VASP, reproducing published results. I also built a literature-mining pipeline over about 1,450 conductive-MOF papers into a source-verified database.",k:"VASP · Materials Studio · Python",l:[["Wu group website","http://staff.ustc.edu.cn/~xjwu/index.html"],["ecmof-pipeline","https://github.com/ShunHao0626/ecmof-pipeline"]]},
- {th:["spin"],w:"Dec 2024 – Sep 2025",t:"Spin–orbit-torque switching in (Ga,Mn)As",o:"Undergraduate researcher · Beijing Institute of Technology · Prof. Miao Jiang",p:"I fabricated Hall-bar devices from MBE-grown (Ga,Mn)As films and measured anomalous Hall responses along [100] and [010]. Along [010] I observed current-induced switching at 60 and 70 K without an assist field, and analysed it against Dresselhaus- and Rashba-like effective fields.",k:"UV lithography · Ar-ion milling · wire bonding · magnetotransport · VSM"}
+ {th:["pv"],w:"May 2026 – present",t:"Flexible perovskite solar cells and degradation analysis",o:"Project team leader · Beijing Institute of Technology · Assoc. Prof. Cheng Zhu",p:"I lead a project on flexible inverted p–i–n cells for near-space use, targeting efficiency, bending durability and degradation. Alongside the devices, I built reproducible workflows for literature and experimental stability data and clustered 1,842 curves into four exploratory degradation shapes.",k:"Glovebox processing · J–V characterisation · K-means, SOM, DTW",l:[["See the clusters","#interactive"]]},
+ {th:["qm"],w:"Oct 2025 – Sep 2026",t:"Heterophase NbSe₂ heterostructures",o:"Undergraduate researcher · Beijing Institute of Technology · Assoc. Prof. Quanzhen Zhang",p:"I studied lateral and vertically stacked H/T-NbSe₂ heterostructures by low-temperature STM, focusing on phase-dependent structure at the heterointerface. I ran the instrument hands-on, from tip approach and conditioning to constant-current imaging.",k:"LT-STM"},
+ {th:["dev"],w:"Sep 2025 – Apr 2026",t:"MOSFET model benchmarking and a FinFET surrogate",o:"Remote research assistant · Shanghai Jiao Tong University · Assoc. Prof. Yongfu Li",p:"I integrated FreePDK45, SKY130, GF180MCU and BSIM models into a Python and ngspice benchmark, ran DC, AC, transient and noise analyses, and traced cross-PDK discrepancies. I also trained a neural-network surrogate for FinFET drain current and tested where it fails.",k:"ngspice · BSIM · PyTorch",l:[["spice-model-benchmark","https://github.com/ShunHao0626/spice-model-benchmark"],["finfet-ids-surrogate","https://github.com/ShunHao0626/finfet-ids-surrogate"]]},
+ {th:["qm"],w:"Jul – Aug 2025",t:"DFT and AI for science on 2D materials",o:"Undergraduate research assistant · University of Science and Technology of China · Prof. Xiaojun Wu",p:"I calculated relaxed structures and band structures of 2D Cr(pyz)₂ and graphene with VASP, reproducing published results. I also built a literature-mining pipeline over about 1,450 conductive-MOF papers into a source-verified database.",k:"VASP · Materials Studio · Python",l:[["Wu group website","http://staff.ustc.edu.cn/~xjwu/index.html"],["ecmof-pipeline","https://github.com/ShunHao0626/ecmof-pipeline"]]},
+ {th:["qm"],w:"Dec 2024 – Sep 2025",t:"Spin–orbit-torque switching in (Ga,Mn)As",o:"Undergraduate researcher · Beijing Institute of Technology · Prof. Miao Jiang",p:"I fabricated Hall-bar devices from MBE-grown (Ga,Mn)As films and measured anomalous Hall responses along [100] and [010]. Along [010] I observed current-induced switching at 60 and 70 K without an assist field, and analysed it against Dresselhaus- and Rashba-like effective fields.",k:"UV lithography · Ar-ion milling · wire bonding · magnetotransport · VSM"}
 ];
 let cur='all';
 function renderChips(){$('chips').innerHTML=Object.entries(themes).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k===cur}">${v}</button>`).join('')}
@@ -248,10 +243,6 @@ drawFF();
 /* viz */
 $('vizBtn').addEventListener('click',()=>{$('vizSlot').outerHTML='<iframe src="viz/carrier.html" title="Perovskite carrier simulator" style="width:100%;height:min(88vh,860px);border:1px solid var(--rule);border-radius:4px;background:#fff" loading="lazy"></iframe><p class="note"><a href="viz/carrier.html" target="_blank" rel="noopener">Open full screen</a> · <a href="https://github.com/ShunHao0626/perovskite-carrier-viz">Source</a></p>'});
 
-/* repos */
-const repos=[["perovskite-carrier-viz","Interactive 3D simulation of carriers in an inverted perovskite cell, with live band diagram and J–V curve.","JavaScript · Three.js"],["finfet-ids-surrogate","Neural-network surrogate for FinFET drain current, with seeded runs and held-out tests across operating regimes.","Python · PyTorch"],["spice-model-benchmark","MOSFET model integration and ngspice validation across DC, transient, AC and noise analyses.","Python · ngspice"],["ecmof-pipeline","Schema and evidence matching for literature-derived data on conductive MOFs.","Python"],["perovskite-mppt-curve-visualization-dataset","102 controlled figures from 30 experimental MPPT series for curve-recognition research.","Python · Matplotlib"],["pdf-figure-extractor","Extracts figure panels, captions and metadata from research PDFs.","Python · PyMuPDF"],["alpaca-translation-pipeline","Five-stage, resumable pipeline for cleaning mixed-language instruction datasets.","Python"]];
-$('repos').innerHTML=repos.map(r=>`<div class="repo"><a href="https://github.com/ShunHao0626/${r[0]}">${r[0]}</a><p>${r[1]}</p><span>${r[2]}</span></div>`).join('');
-
 /* honours, skills */
 const hon=[["2025 – now","Beijing Government Scholarship (full)"],["2025","Chinese Ambassador Scholarship for Study in China"],["2025","M-Talents Summer School Scholarship, rated Excellent, Peking University"],["2025","Winning Prize, BIT Materials Heat Treatment Innovation Competition (campus round)"],["2024","Outstanding Student, Beijing Institute of Technology"],["2023 – 2025","BIT International Student Scholarship (full)"],["Jun – Jul 2025","Emerging Semiconductor Devices and Their Sustainable Innovations, Shanghai Jiao Tong University"]];
 $('hon').innerHTML=hon.map(h=>`<dt>${h[0]}</dt><dd>${h[1]}</dd>`).join('');
@@ -264,7 +255,7 @@ const lb=$('lb');
 $('gal').addEventListener('click',e=>{if(e.target.closest('a'))return;const f=e.target.closest('figure');if(!f)return;const g=gal[+f.dataset.i];$('lbImg').src=g[0];$('lbImg').alt=g[1];$('lbCap').textContent=g[1];try{lb.showModal()}catch{lb.setAttribute('open','')}});
 lb.addEventListener('click',()=>lb.close());
 /* views */
-const views=['home','research','interactive','code','experience','life','contact'];
+const views=['home','research','interactive','experience','life','contact'];
 function route(){const h=location.hash.slice(1),v=views.includes(h)?h:'home';
  document.querySelectorAll('[data-view]').forEach(el=>el.hidden=el.dataset.view!==v);
  document.querySelectorAll('nav a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v&&!a.classList.contains('me')));
