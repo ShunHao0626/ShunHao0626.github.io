@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shun Hao Pang</title>
+<title>SH</title>
 <meta name="claude:search" content="A personal academic website for a materials science undergraduate researcher working on two-dimensional materials, spintronics, semiconductor device modelling and perovskite solar cells. Visitors read about his research, filter projects by theme, explore a twistable moiré bilayer lattice and interactive figures from his open-source code, including degradation-curve clusters, a FinFET surrogate model and a carrier simulator, . Quiet, journal-like design on white with one muted accent, similar to an al-folio academic homepage.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -260,7 +260,7 @@ const views=['home','research','interactive','experience','life','contact'];
 function route(){const h=location.hash.slice(1),v=views.includes(h)?h:'home';
  document.querySelectorAll('[data-view]').forEach(el=>el.hidden=el.dataset.view!==v);
  document.querySelectorAll('nav a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v&&!a.classList.contains('me')));
- window.scrollTo(0,0);document.title=v==='home'?'Shun Hao Pang':'Shun Hao Pang · '+v[0].toUpperCase()+v.slice(1)}
+ window.scrollTo(0,0);document.title=v==='home'?'SH':'SH · '+v[0].toUpperCase()+v.slice(1)}
 addEventListener('hashchange',route);route();
 }
 </script>
