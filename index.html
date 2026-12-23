@@ -199,10 +199,10 @@ const cv=$('moire'),cx=cv.getContext('2d');let W=0,H=0,th=4,mat='g',mouse=null,w
 const lift=(x,y,t)=>{let z=0;if(mouse){const dx=x-mouse.x,dy=y-mouse.y;z+=Math.exp(-(dx*dx+dy*dy)/4200)*7}for(const w of waves){const r=Math.hypot(x-w.x,y-w.y),age=t-w.t,f=r-age*170;z+=Math.exp(-f*f/700)*Math.exp(-age*1.3)*6}return z};
 const mats={g:["Graphene",0.246],wse2:["WSe₂",0.328],mote2:["MoTe₂",0.352]};
 function drawM(){if(!W)return;const tn=(performance.now()-t0)/1000;waves=waves.filter(w=>tn-w.t<3);const live=mouse||waves.length;const ink=css('--ink'),acc=css('--acc'),acc2=css('--acc2');cx.clearRect(0,0,W,H);
- const a=Math.max(11,W/34),R=Math.hypot(W,H)/2+a*2,cxm=W/2,cym=H/2;
+ const a=Math.max(10,W/38),R=Math.hypot(W,H)/2+a*2,cxm=W/2,cym=H/2;
  const layer=(ang,col)=>{const c=Math.cos(ang),sn=Math.sin(ang),n=Math.ceil(R/a)+2;cx.fillStyle=col;cx.beginPath();
-  for(let j=-n;j<=n;j++)for(let i=-n;i<=n;i++){const x0=(i+j/2)*a,y0=j*a*0.8660254;if(x0*x0+y0*y0>R*R)continue;const x=cxm+x0*c-y0*sn,y=cym+x0*sn+y0*c,z=live?lift(x,y,tn):0,r=a*(.27+z*.012);cx.moveTo(x+r,y-z);cx.arc(x,y-z,r,0,6.2832)}cx.fill()};
- cx.globalAlpha=.85;layer(-th*Math.PI/360,acc);layer(th*Math.PI/360,acc2);cx.globalAlpha=1;
+  for(let j=-n;j<=n;j++)for(let i=-n;i<=n;i++){const x0=(i+j/2)*a,y0=j*a*0.8660254;if(x0*x0+y0*y0>R*R)continue;const x=cxm+x0*c-y0*sn,y=cym+x0*sn+y0*c,z=live?lift(x,y,tn):0,r=a*(.21+z*.012);cx.moveTo(x+r,y-z);cx.arc(x,y-z,r,0,6.2832)}cx.fill()};
+ cx.globalCompositeOperation='lighter';cx.globalAlpha=.78;layer(-th*Math.PI/360,acc);layer(th*Math.PI/360,acc2);cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
  const L=a/(2*Math.sin(th*Math.PI/360));if(L<W*1.2){cx.strokeStyle=ink;cx.globalAlpha=.35;cx.setLineDash([4,4]);cx.beginPath();cx.arc(cxm,cym,L,0,6.2832);cx.stroke();cx.setLineDash([]);cx.globalAlpha=1}
  const m=mats[mat],lam=m[1]/(2*Math.sin(th*Math.PI/360));
  $('twOut').textContent=th.toFixed(1)+'°';
