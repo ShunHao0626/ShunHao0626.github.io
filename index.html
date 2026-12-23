@@ -21,20 +21,39 @@ a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline;text-u
 h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:400;margin:0;line-height:1.15;letter-spacing:-.005em}
 .wrap{max-width:980px;margin:0 auto;padding:0 22px}
 header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
-nav{display:flex;align-items:center;gap:22px;height:56px;font-size:14px;overflow-x:auto;white-space:nowrap}
+nav{display:flex;align-items:center;gap:22px;min-height:56px;font-size:14px;white-space:nowrap}nav .links{display:flex;gap:22px}nav a{flex:none}
 nav a{color:var(--soft);padding:17px 0;border-bottom:2px solid transparent}nav a:hover{color:var(--ink);text-decoration:none}nav a.on{color:var(--ink);border-bottom-color:var(--acc2)}nav a.me{color:var(--ink);font-weight:600;margin-right:auto;border:0}
 [data-view][hidden]{display:none!important}[data-view]{animation:fade .35s ease}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}@media(prefers-reduced-motion:reduce){[data-view]{animation:none}}
 .band.first{border-top:0}
+
+@media(max-width:720px){
+ html{scroll-padding-top:100px}
+ nav{flex-direction:column;align-items:stretch;gap:0;min-height:0;padding-top:10px!important;padding-bottom:0!important}
+ nav a.me{margin:0;padding:4px 0;font-size:15px}
+ nav .links{gap:20px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 -20px;padding:0 20px;mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 28px),transparent 100%)}
+ nav .links::-webkit-scrollbar{display:none}
+ nav .links a{padding:11px 0 10px;font-size:14.5px}
+ .hero{padding-top:34px!important;padding-bottom:36px!important;gap:22px!important}
+ .hero h1{font-size:40px!important}
+ .band{padding:36px 0 16px}
+ .wrap{padding-left:20px;padding-right:20px}
+ #gal{columns:1!important}
+ .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-20px;margin-right:-20px;padding:0 20px 2px}
+ .chips::-webkit-scrollbar{display:none}.chips button{flex:none}
+ .proj h3{font-size:19px}
+ .fig h3{font-size:21px}
+ #lb{max-width:100vw}
+}
 </style>
 </head>
 <body>
 <header><nav class="wrap" aria-label="Sections">
  <a class="me" href="#home" data-v="home" style="display:flex;align-items:center;gap:10px"><img src="favicon.svg?v=4" alt="" width="24" height="24" style="border-radius:6px">Shun Hao Pang</a>
- <a href="#home" data-v="home">Home</a><a href="#research" data-v="research">Research</a><a href="#interactive" data-v="interactive">Interactive</a><a href="#experience" data-v="experience">Experience</a><a href="#life" data-v="life">Life</a><a href="#contact" data-v="contact">Contact</a>
+ <div class="links"><a href="#home" data-v="home">Home</a><a href="#research" data-v="research">Research</a><a href="#interactive" data-v="interactive">Interactive</a><a href="#experience" data-v="experience">Experience</a><a href="#life" data-v="life">Life</a><a href="#contact" data-v="contact">Contact</a></div>
 </nav></header>
 
 <main id="top" style="min-height:calc(100vh - 140px)">
-<section data-view="home" class="wrap" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:28px 48px;align-items:center;padding-top:64px;padding-bottom:56px">
+<section data-view="home" class="wrap hero" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:28px 48px;align-items:center;padding-top:64px;padding-bottom:56px">
  <div>
   <h1 style="font-size:clamp(40px,6vw,56px)">Shun Hao Pang</h1>
   <p style="font-family:Newsreader,Georgia,serif;font-size:21px;color:var(--soft);margin:10px 0 26px;line-height:1.35">Materials, interfaces and the devices built on them</p>
@@ -47,7 +66,7 @@ nav a{color:var(--soft);padding:17px 0;border-bottom:2px solid transparent}nav a
   </p>
  </div>
  <figure style="margin:0">
-  <canvas id="moire" style="width:100%;aspect-ratio:1.1;display:block;cursor:grab;touch-action:none" aria-label="Two stacked hexagonal lattices; drag or use the slider to change the twist angle and watch the moiré pattern"></canvas>
+  <canvas id="moire" style="width:100%;aspect-ratio:1.1;display:block;cursor:grab;touch-action:pan-y" aria-label="Two stacked hexagonal lattices; drag or use the slider to change the twist angle and watch the moiré pattern"></canvas>
   <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:12px;font-size:14px">
    <label for="tw" style="color:var(--soft)">Twist</label>
    <input id="tw" type="range" min="0.5" max="15" step="0.1" value="4" style="flex:1 1 160px;accent-color:var(--acc);min-height:32px">
@@ -259,7 +278,7 @@ lb.addEventListener('click',()=>lb.close());
 const views=['home','research','interactive','experience','life','contact'];
 function route(){const h=location.hash.slice(1),v=views.includes(h)?h:'home';
  document.querySelectorAll('[data-view]').forEach(el=>el.hidden=el.dataset.view!==v);
- document.querySelectorAll('nav a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v&&!a.classList.contains('me')));
+ document.querySelectorAll('nav a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v&&!a.classList.contains('me')));document.querySelector('nav .links a.on')?.scrollIntoView({block:'nearest',inline:'center'});
  window.scrollTo(0,0);document.title=v==='home'?'SH':'SH · '+v[0].toUpperCase()+v.slice(1)}
 addEventListener('hashchange',route);route();
 }
