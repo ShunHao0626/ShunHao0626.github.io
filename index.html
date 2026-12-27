@@ -131,16 +131,6 @@ nav a{color:var(--soft);padding:17px 0;border-bottom:2px solid transparent}nav a
  <p class="intro">Figures you can explore, built from my own data and code.</p>
 
  <div class="fig">
-  <h3>A magnet and a semiconductor in one sheet</h3>
-  <p class="cap">A follow-up to my 2025 summer at USTC: Cr(pyz)₂, recomputed with DFT and Monte Carlo. Red and blue show opposite spins on chromium and the pyrazine rings. The heat capacity peaks at 346 K and the HSE06 gap is 1.71 eV; the published prediction gives 342 K and 1.72 eV.</p>
-  <a href="crpyz2/" style="display:block"><img src="crpyz2/preview.jpg" alt="Spin density of the Cr(pyz)₂ monolayer: red lobes on chromium, blue lobes on the pyrazine nitrogen atoms" width="1400" height="640" loading="lazy" style="width:100%;height:auto;display:block;border-radius:4px"></a>
-  <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:18px">
-   <a href="crpyz2/" style="font-size:15px;background:var(--ink);color:var(--bg);border-radius:999px;padding:9px 22px;min-height:44px;text-decoration:none">Open the interactive page</a>
-   <a href="https://arxiv.org/abs/2106.01582" style="font-size:14px">Original paper</a>
-  </div>
- </div>
-
- <div class="fig">
   <h3>Four shapes of early perovskite degradation</h3>
   <p class="cap">1,842 literature-mined stability curves over the first 200 h, normalised by amplitude and clustered into four exploratory shapes. Faint lines are sample curves; the dark line is the median.</p>
   <div class="seg" id="clSeg" role="group" aria-label="Choose a cluster"></div>
@@ -164,6 +154,16 @@ nav a{color:var(--soft);padding:17px 0;border-bottom:2px solid transparent}nav a
    <button id="vizBtn" style="font:inherit;font-size:15px;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:11px 22px;cursor:pointer;min-height:44px">Open the simulator</button>
    <a href="viz/carrier.html" target="_blank" rel="noopener" style="font-size:14px">Full screen</a>
    <a href="https://github.com/ShunHao0626/perovskite-carrier-viz" style="font-size:14px">Source</a>
+  </div>
+ </div>
+
+ <div class="fig">
+  <h3>A magnet and a semiconductor in one sheet</h3>
+  <p class="cap">The Cr(pyz)₂ monolayer, which I met during my summer at USTC, recomputed with DFT and Monte Carlo. Red and blue show opposite spins on chromium and the pyrazine rings. The heat capacity peaks at 346 K and the HSE06 gap is 1.71 eV; the published prediction gives 342 K and 1.72 eV.</p>
+  <a href="crpyz2/" style="display:block"><img src="crpyz2/preview.jpg" alt="Spin density of the Cr(pyz)₂ monolayer: red lobes on chromium, blue lobes on the pyrazine nitrogen atoms" width="1400" height="640" loading="lazy" style="width:100%;height:auto;display:block;border-radius:4px"></a>
+  <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:18px">
+   <a href="crpyz2/" style="font-size:15px;background:var(--ink);color:var(--bg);border-radius:999px;padding:9px 22px;min-height:44px;text-decoration:none">Open the interactive page</a>
+   <a href="https://arxiv.org/abs/2106.01582" style="font-size:14px">Original paper</a>
   </div>
  </div>
 </div></section>
@@ -230,7 +230,7 @@ $('matSeg').innerHTML=Object.entries(mats).map(([k,v])=>`<button data-k="${k}" a
 $('matSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.magic){mat='g';[...$('matSeg').children].forEach(x=>x.dataset.k&&x.setAttribute('aria-pressed',x.dataset.k==='g'));setTh(1.1);return}mat=b.dataset.k;[...$('matSeg').children].forEach(x=>x.dataset.k&&x.setAttribute('aria-pressed',x===b));drawM()});
 const ro=new ResizeObserver(size);ro.observe(cv);
 /* news */
-const news=[["Dec 2026","Put online an interactive <a href=\"crpyz2/\">first-principles reproduction of the Cr(pyz)₂ monolayer</a>, a follow-up to my summer at USTC."],["Jul 2026","Took part in Novel Frontiers in Two-Dimensional Quantum Materials at the National University of Singapore."],["May 2026","Began leading an undergraduate project on flexible inverted p–i–n perovskite solar cells for near-space applications."],["Oct 2025","Joined Assoc. Prof. Quanzhen Zhang's group to study heterophase NbSe₂ heterostructures by LT-STM."],["Sep 2025","Started remote work on MOSFET model benchmarking with Assoc. Prof. Yongfu Li at Shanghai Jiao Tong University."],["Jul 2025","Summer research on DFT and AI for science with Prof. Xiaojun Wu at USTC."]];
+const news=[["Jul 2026","Took part in Novel Frontiers in Two-Dimensional Quantum Materials at the National University of Singapore."],["May 2026","Began leading an undergraduate project on flexible inverted p–i–n perovskite solar cells for near-space applications."],["Oct 2025","Joined Assoc. Prof. Quanzhen Zhang's group to study heterophase NbSe₂ heterostructures by LT-STM."],["Sep 2025","Started remote work on MOSFET model benchmarking with Assoc. Prof. Yongfu Li at Shanghai Jiao Tong University."],["Jul 2025","Summer research on DFT and AI for science with Prof. Xiaojun Wu at USTC."]];
 $('newsList').innerHTML=news.map(n=>`<dt>${n[0]}</dt><dd>${n[1]}</dd>`).join('');
 
 /* projects */
@@ -239,7 +239,7 @@ const proj=[
  {th:["pv"],w:"May 2026 – present",t:"Flexible perovskite solar cells and degradation analysis",o:"Project team leader · Beijing Institute of Technology · Assoc. Prof. Cheng Zhu",p:"I lead a project on flexible inverted p–i–n cells for near-space use, targeting efficiency, bending durability and degradation. Alongside the devices, I built reproducible workflows for literature and experimental stability data and clustered 1,842 curves into four exploratory degradation shapes.",k:"Glovebox processing · J–V characterisation · K-means, SOM, DTW",l:[["See the clusters","#interactive"]]},
  {th:["qm"],w:"Oct 2025 – Sep 2026",t:"Heterophase NbSe₂ heterostructures",o:"Undergraduate researcher · Beijing Institute of Technology · Assoc. Prof. Quanzhen Zhang",p:"I studied lateral and vertically stacked H/T-NbSe₂ heterostructures by low-temperature STM, focusing on phase-dependent structure at the heterointerface. I ran the instrument hands-on, from tip approach and conditioning to constant-current imaging.",k:"LT-STM"},
  {th:["dev"],w:"Sep 2025 – Apr 2026",t:"MOSFET model benchmarking and a FinFET surrogate",o:"Remote research assistant · Shanghai Jiao Tong University · Assoc. Prof. Yongfu Li",p:"I integrated FreePDK45, SKY130, GF180MCU and BSIM models into a Python and ngspice benchmark, ran DC, AC, transient and noise analyses, and traced cross-PDK discrepancies. I also trained a neural-network surrogate for FinFET drain current and tested where it fails.",k:"ngspice · BSIM · PyTorch",l:[["spice-model-benchmark","https://github.com/ShunHao0626/spice-model-benchmark"],["finfet-ids-surrogate","https://github.com/ShunHao0626/finfet-ids-surrogate"]]},
- {th:["qm"],w:"Jul – Aug 2025",t:"DFT and AI for science on 2D materials",o:"Undergraduate research assistant · University of Science and Technology of China · Prof. Xiaojun Wu",p:"I calculated relaxed structures and band structures of 2D Cr(pyz)₂ and graphene with VASP, reproducing published results. I also built a literature-mining pipeline over about 1,450 conductive-MOF papers into a source-verified database. In December 2026 I returned to Cr(pyz)₂ and recomputed the group’s monolayer prediction, from magnetic order and exchange constants to HSE06 bands, phonons and the ordering temperature.",k:"VASP · phonopy · Monte Carlo · Materials Studio · Python",l:[["Cr(pyz)₂ reproduction","crpyz2/"],["Wu group website","http://staff.ustc.edu.cn/~xjwu/index.html"],["ecmof-pipeline","https://github.com/ShunHao0626/ecmof-pipeline"]]},
+ {th:["qm"],w:"Jul – Aug 2025",t:"DFT and AI for science on 2D materials",o:"Undergraduate research assistant · University of Science and Technology of China · Prof. Xiaojun Wu",p:"I calculated relaxed structures and band structures of 2D Cr(pyz)₂ and graphene with VASP, reproducing published results. I also built a literature-mining pipeline over about 1,450 conductive-MOF papers into a source-verified database.",k:"VASP · Materials Studio · Python",l:[["Cr(pyz)₂ reproduction","crpyz2/"],["Wu group website","http://staff.ustc.edu.cn/~xjwu/index.html"],["ecmof-pipeline","https://github.com/ShunHao0626/ecmof-pipeline"]]},
  {th:["qm"],w:"Dec 2024 – Sep 2025",t:"Spin–orbit-torque switching in (Ga,Mn)As",o:"Undergraduate researcher · Beijing Institute of Technology · Prof. Miao Jiang",p:"I fabricated Hall-bar devices from MBE-grown (Ga,Mn)As films and measured anomalous Hall responses along [100] and [010]. Along [010] I observed current-induced switching at 60 and 70 K without an assist field, and analysed it against Dresselhaus- and Rashba-like effective fields.",k:"UV lithography · Ar-ion milling · wire bonding · magnetotransport · VSM"}
 ];
 let cur='all';
