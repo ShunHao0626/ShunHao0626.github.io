@@ -1,10 +1,10 @@
 (() => {
 const D = window.DATA, S = D.summary, $ = id => document.getElementById(id);
-const UP = '#f0604f', DN = '#5b86ff', BOHR = 0.529177210903;
+const UP = '#d62f2a', DN = '#2447c8', BOHR = 0.529177210903;
 const f = (x, n) => x.toFixed(n).replace('-', '−');
 
 /* ---------- 3D structure ---------- */
-const viewer = $3Dmol.createViewer('mol', {backgroundColor: '#1b1e22', antialias: true});
+const viewer = $3Dmol.createViewer('mol', {backgroundColor: '#ffffff', antialias: true});
 const REP = 2;
 function xyz(s) {
   const L = [];
@@ -145,6 +145,7 @@ const num = (n, a, b, u, k) => [n, `${f(a, k)} ${u}`, `${f(b, k)} ${u}`, pct(a, 
   num('Cv peak, with anisotropy', S.Tc_K.with_anisotropy[0], 342, 'K', 0),
   num('HSE06 gap', S.HSE06.gap_eV, 1.72, 'eV', 2),
   num('FM − AFM of [Cr(pyz)₄]²⁻, U = 3 eV', .855, .841, 'eV', 3),
+  ['Carriers at 0.05 e per f.u.', 'electrons spin up, holes spin down', 'same in Figure 4', 'same'],
   ['Imaginary phonons', 'none', 'none obvious', 'same'],
   ['Dynamics at 400 K, 9 ps, 3×3 cell', 'no broken bond (force field)', 'intact (DFT)', 'different method'],
   ['C2h above D4h, single layer', `${f(S.C2h_minus_D4h_eV_per_fu.relaxed_cell, 2)} eV/f.u.`, 'not given', '–'],
@@ -155,12 +156,11 @@ const num = (n, a, b, u, k) => [n, `${f(a, k)} ${u}`, `${f(b, k)} ${u}`, pct(a, 
 
 /* ---------- stability and limits ---------- */
 $('nebbox').innerHTML = D.neb_path
-  ? `<figure><img src="img/rotation_path.png?v=2" alt="Energy along the ring rotation path"><figcaption>Rotation path of the rings, C<sub>2h</sub> to D<sub>4h</sub>, for a single layer in the fixed D<sub>4h</sub> cell. The energy falls all the way, so this path has no barrier.</figcaption></figure>`
+  ? `<figure><img src="img/rotation_path.png?v=3" alt="Energy along the ring rotation path"><figcaption>Rotation path of the rings, C<sub>2h</sub> to D<sub>4h</sub>, for a single layer in the fixed D<sub>4h</sub> cell. The energy falls all the way, so this path has no barrier.</figcaption></figure>`
   : `<figure><img src="img/lattice_and_tilt.png" alt="Energy against lattice constant and ring tilt"><figcaption>The sheet relaxes to a = ${f(S.a_A, 3)} Å with rings tilted by about 44°.</figcaption></figure>`;
 [
   exf ? `The exfoliation energy uses an ordered bulk model, Cr(pyz)₂·LiCl, with Li and Cl sites that I inferred. A less stable Li order gives ${f(S.exfoliation_line_model_J_per_m2, 2)} J/m². The real crystal has partly filled Li and Cl sites and THF, and its exact structure was not available to me.` : 'I did not reproduce the exfoliation energy, because the bulk crystal structure was not available to me.',
   `The 9 ps run at 400 K uses a machine-learned force field trained on my DFT data, while the paper uses DFT at every step. On five snapshots of the run its forces differ from DFT by ${f(S.MD.force_rmse_eV_per_A, 3)} eV/Å (root mean square). On a separate, not yet equilibrated DFT run the error rose to 0.125 eV/Å.`,
-  'The doped bands use PBE+U, while the paper uses HSE06. The spin of the carriers does not depend on this choice; the gap does.',
   'In the fragment test, U = 2 to 5 eV deviates by 2 to 15% from the paper, and U = 6 eV by 20%.',
   'I did not reproduce the energy between the C2h and D4h isomers of the bulk crystal. My inferred model gives 0.10 eV/f.u., and the paper gives 0.69. The rotation path above refers to a single layer, so it does not test the bulk barrier of 0.08 eV/f.u.',
   `The magnetic easy axis points out of the plane in my calculation, by ${f(S.MAE_meV_per_cell['100'], 2)} meV per cell. The paper gives a similar size of the anisotropy but does not name the axis.`,
