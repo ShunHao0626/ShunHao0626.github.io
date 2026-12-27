@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cr(pyz)₂ monolayer: a first-principles reproduction</title>
+<meta name="description" content="An independent DFT and Monte Carlo reproduction of the room-temperature ferrimagnetic semiconductor Cr(pyrazine)2, with interactive structure, bands and magnetism.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap">
+  <p class="by"><a href="https://shunhao0626.github.io/#research">Shun Hao Pang</a> · Computational materials project · December 2026</p>
+  <h1>Why can one sheet of Cr(pyrazine)₂ be both a strong magnet and a semiconductor?</h1>
+  <p class="lead">I recomputed the predicted 2D magnet Cr(pyz)₂ from scratch with DFT and Monte Carlo. The magnetic order, the exchange constants, the band gap and the ordering temperature agree with the published prediction. This page shows my own data, the comparison, and what I could not reproduce.</p>
+  <p>I first met this material in summer 2025, as a research assistant with Prof. Xiaojun Wu at the University of Science and Technology of China (USTC). His group co-authored the prediction. This page is a separate, fuller reproduction from December 2026.</p>
+  <p class="src">Reference: X. Li <i>et al.</i>, <a href="https://arxiv.org/abs/2106.01582">arXiv:2106.01582</a></p>
+</header>
+
+<main>
+<section class="wrap viewer" aria-labelledby="h-str">
+  <div class="stage"><div id="mol" role="img" aria-label="Interactive 3D model of the Cr(pyz)2 monolayer"></div>
+    <p class="hint">Drag to rotate, scroll to zoom</p></div>
+  <div class="panel">
+    <h2 id="h-str">Structure and spin density</h2>
+    <p>Each Cr atom binds four pyrazine rings. Every ring takes about one electron from Cr and becomes a magnetic radical.</p>
+    <fieldset><legend>Magnetic state</legend><div id="states" class="seg"></div></fieldset>
+    <p id="stateinfo" class="info" aria-live="polite"></p>
+    <label class="range">Isovalue <output id="isov">0.05</output> e/Å³<input id="iso" type="range" min="0.02" max="0.15" step="0.01" value="0.05"></label>
+    <div class="row"><label><input id="showspin" type="checkbox" checked> Spin density</label>
+    <label><input id="c2h" type="checkbox"> C<sub>2h</sub> isomer (structure only)</label></div>
+    <p class="key"><i class="sw up"></i>spin up <i class="sw dn"></i>spin down</p>
+    <p class="key">Atoms: <i class="sw" style="background:#c9962b"></i>Cr <i class="sw" style="background:#8fb7ae;margin-left:10px"></i>N <i class="sw" style="background:#7a6a5c;margin-left:10px"></i>C <i class="sw" style="background:#d8d2cc;margin-left:10px"></i>H</p>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Magnetism</h2>
+  <div class="two">
+    <div>
+      <p>The rings align opposite to Cr. This <b>ferrimagnetic</b> state lies 0.86 eV per formula unit below the ferromagnetic one, because the ring π orbitals overlap directly with the Cr 3d orbitals. I mapped four energy differences onto a Heisenberg model:</p>
+      <p class="eq">H = −Σ J<sub>k</sub> S<sub>i</sub>·S<sub>j</sub>, &nbsp; S<sub>Cr</sub> = 2, S<sub>pyz</sub> = ½</p>
+      <table class="small"><thead><tr><th>Coupling</th><th>Between</th><th>meV</th></tr></thead><tbody>
+      <tr><td>J₁</td><td>Cr and nearest ring</td><td>−107.3</td></tr><tr><td>J₂</td><td>nearest Cr pair</td><td>−2.7</td></tr>
+      <tr><td>J₃</td><td>nearest ring pair</td><td>−20.6</td></tr><tr><td>J₄</td><td>rings across a Cr</td><td>−7.3</td></tr></tbody></table>
+      <p class="note">Negative values favour antiparallel spins. J₁ dominates; the others compete with it.</p>
+    </div>
+    <div>
+      <div id="mc" class="plot"></div>
+      <label class="range">Temperature <output id="tv"></output><input id="temp" type="range" min="10" max="700" step="5" value="300"></label>
+      <p id="mcinfo" class="info" aria-live="polite"></p>
+    </div>
+  </div>
+  <p class="note" id="tcnote"></p>
+</section>
+
+<section class="wrap">
+  <h2>Electronic structure</h2>
+  <div class="two wide">
+    <div>
+      <div class="row"><div id="func" class="seg"></div><label><input id="bup" type="checkbox" checked> <i class="sw up"></i>up</label><label><input id="bdn" type="checkbox" checked> <i class="sw dn"></i>down</label></div>
+      <div id="bands" class="plot"></div>
+      <p id="bandinfo" class="info" aria-live="polite"></p>
+    </div>
+    <div>
+      <p>The two band edges carry opposite spins, which makes this a <b>bipolar magnetic semiconductor</b>. Added electrons enter a spin-up band, parallel to the Cr moment. Added holes enter a spin-down band, antiparallel to it. A gate voltage could therefore select the spin of the current.</p>
+      <p>PBE+U gives the same band order but underestimates the gap. The screened hybrid functional HSE06 opens it to 1.71 eV.</p>
+      <p class="note">“Up” is the direction of the Cr moment here, as in Figure 4a of the paper. The text of the paper uses the opposite labels.</p>
+      <figure><img src="img/doping_and_orbitals.png" alt="Bands with 0.05 electrons or holes per formula unit, and the band-edge orbitals"><figcaption>Doping by ±0.05 e per formula unit moves the Fermi level into one spin channel only (PBE+U).</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Stability</h2>
+  <div class="two" id="stab">
+    <figure><img src="img/phonons.png" alt="Phonon dispersion without imaginary modes"><figcaption>Phonons of the 2×2 supercell. No imaginary mode appears on the path or on a 20×20 mesh.</figcaption></figure>
+    <div id="nebbox"></div>
+    <figure><img src="img/exfoliation.png" alt="Energy to lift one layer against the added separation, for two Li orders"><figcaption>Energy to lift one layer from a bulk model with LiCl between the layers. The result depends strongly on where Li sits, so it is an estimate.</figcaption></figure>
+    <figure><img src="img/molecular_dynamics.png" alt="Energy and temperature over 9 ps at 400 K, force check against DFT, and the last frame"><figcaption>Dynamics at 400 K for 9 ps in a 3×3 cell of 378 atoms, with a force field trained on DFT. No bond breaks. Panel c compares the forces with DFT on five snapshots.</figcaption></figure>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Comparison with the paper</h2>
+  <div class="scroll"><table id="cmp"><thead><tr><th>Quantity</th><th>This work</th><th>Paper</th><th>Difference</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section class="wrap">
+  <h2>Problems I had to solve</h2>
+  <dl>
+    <dt>A stable structure looked unstable</dt><dd>The first phonon run gave modes down to −1.7 THz. Displacing the atoms along such a mode raised the energy, so the instability was numerical. The cause was a net force of 2 to 9 meV/Å from real-space projectors (LREAL = Auto). Six runs with reciprocal-space projectors removed every imaginary mode.</dd>
+    <dt>Calculations converged to the wrong magnet</dt><dd>The ferromagnetic start fell back to the ferrimagnetic ground state. I fixed the total moment and checked the local moments of each run.</dd>
+    <dt>“Antiferromagnetic” had two meanings</dt><dd>With non-magnetic rings the state lies 0.46 eV above the ground state. With half of the rings up and half down it lies at 0.345 eV. Only the second matches the spin density in the paper.</dd>
+    <dt>An electron escaped into the vacuum</dt><dd>In the charged [Cr(pyz)₄]²⁻ fragment, some ferromagnetic runs placed charge outside the molecule. A restart from a localised density cured one of them; U = 2 eV needed fixed occupations.</dd>
+  </dl>
+</section>
+
+<section class="wrap">
+  <h2>Limits of this reproduction</h2>
+  <ul id="limits"></ul>
+</section>
+
+<section class="wrap">
+  <h2>Method</h2>
+  <p>VASP with PBE+U (U<sub>eff</sub> = 2 eV on Cr 3d), D3(BJ) dispersion, a 520 eV cutoff and a Γ-centred 5×5×1 mesh. Bands use HSE06. Phonons use finite displacements with phonopy. The Monte Carlo code is a short C program with heat-bath and over-relaxation moves on lattices up to 40×40 cells.</p>
+</section>
+</main>
+<footer class="wrap"><p>All curves come from my own calculations. Values from the paper appear only in the comparison table. 3D view: 3Dmol.js.</p></footer>
+<script src="vendor/3Dmol-min.js"></script><script src="data.js"></script><script src="app.js"></script>
+</body>
+</html>
