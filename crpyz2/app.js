@@ -1,10 +1,10 @@
 (() => {
 const D = window.DATA, S = D.summary, $ = id => document.getElementById(id);
-const UP = '#d62f2a', DN = '#2447c8', BOHR = 0.529177210903;
+const UP = '#f0604f', DN = '#5b86ff', BOHR = 0.529177210903;
 const f = (x, n) => x.toFixed(n).replace('-', '−');
 
 /* ---------- 3D structure ---------- */
-const viewer = $3Dmol.createViewer('mol', {backgroundColor: '#f4f5f6', antialias: true});
+const viewer = $3Dmol.createViewer('mol', {backgroundColor: '#1b1e22', antialias: true});
 const REP = 2;
 function xyz(s) {
   const L = [];
@@ -75,13 +75,13 @@ function frame(box, W, H, m, x, y, xt, yt, xl, yl) {
   box.replaceChildren();
   const g = el(box, 'svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `${yl} against ${xl || 'wave vector'}`});
   const X = v => m.l + (v - x[0]) / (x[1] - x[0]) * (W - m.l - m.r), Y = v => H - m.b - (v - y[0]) / (y[1] - y[0]) * (H - m.t - m.b);
-  xt.forEach(([v, s]) => { el(g, 'line', {x1: X(v), x2: X(v), y1: H - m.b, y2: H - m.b - 5, stroke: '#1d2126'}); el(g, 'text', {x: X(v), y: H - m.b + 18, 'text-anchor': 'middle'}, s); });
-  yt.forEach(([v, s]) => { el(g, 'line', {x1: m.l, x2: m.l + 5, y1: Y(v), y2: Y(v), stroke: '#1d2126'}); el(g, 'text', {x: m.l - 8, y: Y(v) + 4, 'text-anchor': 'end'}, s); });
+  xt.forEach(([v, s]) => { el(g, 'line', {x1: X(v), x2: X(v), y1: H - m.b, y2: H - m.b - 5, stroke: 'var(--ink)'}); el(g, 'text', {x: X(v), y: H - m.b + 18, 'text-anchor': 'middle'}, s); });
+  yt.forEach(([v, s]) => { el(g, 'line', {x1: m.l, x2: m.l + 5, y1: Y(v), y2: Y(v), stroke: 'var(--ink)'}); el(g, 'text', {x: m.l - 8, y: Y(v) + 4, 'text-anchor': 'end'}, s); });
   el(g, 'text', {x: (m.l + W - m.r) / 2, y: H - 6, 'text-anchor': 'middle'}, xl);
   el(g, 'text', {transform: `translate(15 ${(m.t + H - m.b) / 2}) rotate(-90)`, 'text-anchor': 'middle'}, yl);
   const id = 'c' + Math.random().toString(36).slice(2);
   el(el(g, 'clipPath', {id}), 'rect', {x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b});
-  el(g, 'rect', {x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: 'none', stroke: '#1d2126'});
+  el(g, 'rect', {x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: 'none', stroke: 'var(--ink)'});
   return {g, X, Y, body: el(g, 'g', {'clip-path': `url(#${id})`})};
 }
 const path = (P, xs, ys, a) => el(P.body, 'path', {d: xs.map((x, i) => (i ? 'L' : 'M') + P.X(x).toFixed(1) + ' ' + P.Y(ys[i]).toFixed(1)).join(''), fill: 'none', 'stroke-width': 1.8, ...a});
@@ -93,8 +93,8 @@ const path = (P, xs, ys, a) => el(P.body, 'path', {d: xs.map((x, i) => (i ? 'L' 
   const cy = c => (c - 1.8) / (4.6 - 1.8) * 2.2;
   [2, 3, 4].forEach(c => el(P.g, 'text', {x: W - m.r + 8, y: P.Y(cy(c)) + 4, style: `fill:${UP}`}, c));
   el(P.g, 'text', {transform: `translate(${W - 12} ${(H - 30) / 2}) rotate(90)`, 'text-anchor': 'middle', style: `fill:${UP}`}, 'Heat capacity Cv (kB per f.u.)');
-  path(P, T, D.mc.map(r => cy(r[1])), {stroke: UP}); path(P, T, D.mc.map(r => r[2]), {stroke: '#1d2126', 'stroke-width': 2.4});
-  const line = el(P.body, 'line', {y1: m.t, y2: H - m.b, stroke: '#5c656f', 'stroke-dasharray': '4 3'}), dot = el(P.body, 'circle', {r: 5, fill: '#1d2126'}), dot2 = el(P.body, 'circle', {r: 5, fill: UP});
+  path(P, T, D.mc.map(r => cy(r[1])), {stroke: UP}); path(P, T, D.mc.map(r => r[2]), {stroke: 'var(--ink)', 'stroke-width': 2.4});
+  const line = el(P.body, 'line', {y1: m.t, y2: H - m.b, stroke: 'var(--mute)', 'stroke-dasharray': '4 3'}), dot = el(P.body, 'circle', {r: 5, fill: 'var(--ink)'}), dot2 = el(P.body, 'circle', {r: 5, fill: UP});
   const at = (t, k) => { let i = T.findIndex(v => v >= t); if (i <= 0) return D.mc[0][k]; const w = (t - T[i - 1]) / (T[i] - T[i - 1]); return D.mc[i - 1][k] * (1 - w) + D.mc[i][k] * w; };
   const move = () => {
     const t = +$('temp').value, M = at(t, 2), C = at(t, 1);
@@ -112,7 +112,7 @@ let func = 'HSE06';
 function bands() {
   const b = D.bands[func], W = 520, H = 440, m = {l: 54, r: 12, t: 12, b: 34};
   const P = frame($('bands'), W, H, m, [0, 1], [-4, 3], b.ticks.map((t, i) => [t, 'ΓXMΓ'[i]]), [-4, -3, -2, -1, 0, 1, 2, 3].map(v => [v, f(v, 0)]), '', 'Energy from mid-gap (eV)');
-  b.ticks.slice(1, 3).forEach(t => el(P.body, 'line', {x1: P.X(t), x2: P.X(t), y1: 0, y2: H, stroke: '#b9c0c7'}));
+  b.ticks.slice(1, 3).forEach(t => el(P.body, 'line', {x1: P.X(t), x2: P.X(t), y1: 0, y2: H, stroke: 'var(--line)'}));
   if ($('bup').checked) b.up.forEach(y => path(P, b.x, y, {stroke: UP}));
   if ($('bdn').checked) b.dn.forEach(y => path(P, b.x, y, {stroke: DN}));
   const gap = func === 'HSE06' ? S.HSE06.gap_eV : S.PBEU_gap_eV;
@@ -155,7 +155,7 @@ const num = (n, a, b, u, k) => [n, `${f(a, k)} ${u}`, `${f(b, k)} ${u}`, pct(a, 
 
 /* ---------- stability and limits ---------- */
 $('nebbox').innerHTML = D.neb_path
-  ? `<figure><img src="img/rotation_path.png" alt="Energy along the ring rotation path"><figcaption>Rotation path of the rings, C<sub>2h</sub> to D<sub>4h</sub>, for a single layer in the fixed D<sub>4h</sub> cell. The energy falls all the way, so this path has no barrier.</figcaption></figure>`
+  ? `<figure><img src="img/rotation_path.png?v=2" alt="Energy along the ring rotation path"><figcaption>Rotation path of the rings, C<sub>2h</sub> to D<sub>4h</sub>, for a single layer in the fixed D<sub>4h</sub> cell. The energy falls all the way, so this path has no barrier.</figcaption></figure>`
   : `<figure><img src="img/lattice_and_tilt.png" alt="Energy against lattice constant and ring tilt"><figcaption>The sheet relaxes to a = ${f(S.a_A, 3)} Å with rings tilted by about 44°.</figcaption></figure>`;
 [
   exf ? `The exfoliation energy uses an ordered bulk model, Cr(pyz)₂·LiCl, with Li and Cl sites that I inferred. A less stable Li order gives ${f(S.exfoliation_line_model_J_per_m2, 2)} J/m². The real crystal has partly filled Li and Cl sites and THF, and its exact structure was not available to me.` : 'I did not reproduce the exfoliation energy, because the bulk crystal structure was not available to me.',

@@ -104,6 +104,13 @@ nav a{color:var(--soft);padding:17px 0;border-bottom:2px solid transparent}nav a
 .bar .t i{display:block;height:100%;background:var(--acc);border-radius:5px;transition:width .5s}
 .bar b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:reduce){.bar .t i{transition:none}}
+.cr-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 24px;margin:26px 0 30px}
+.cr-stats b{display:block;font:400 34px/1.1 Newsreader,Georgia,serif;color:var(--acc2);font-variant-numeric:lining-nums}
+.cr-stats span{display:block;font-size:14px;line-height:1.45;margin-top:6px}.cr-stats i{font-style:normal;font-size:13px;color:var(--soft)}
+.cr-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 40px;align-items:center;margin-bottom:26px}
+#crpyz .note{color:var(--soft)}.cr-two canvas{width:100%;aspect-ratio:1;display:block}.cr-two img{width:100%;height:auto;display:block;border-radius:4px}
+.cr-t{display:block;font-size:15px;margin-bottom:12px}.cr-t output{float:right;font-variant-numeric:tabular-nums;color:var(--acc2)}.cr-t input{display:block;width:100%;accent-color:var(--acc2);min-height:32px}
+@media(max-width:720px){.cr-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.cr-two{grid-template-columns:minmax(0,1fr)}}
 .repos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:4px 40px}
 .repo{padding:16px 0;border-top:1px solid var(--rule)}
 .repo a{font-weight:500}
@@ -157,12 +164,39 @@ nav a{color:var(--soft);padding:17px 0;border-bottom:2px solid transparent}nav a
   </div>
  </div>
 
- <div class="fig">
-  <h3>A magnet and a semiconductor in one sheet</h3>
-  <p class="cap">The Cr(pyz)₂ monolayer, which I met during my summer at USTC, recomputed with DFT and Monte Carlo. Red and blue show opposite spins on chromium and the pyrazine rings. The heat capacity peaks at 346 K and the HSE06 gap is 1.71 eV; the published prediction gives 342 K and 1.72 eV.</p>
-  <a href="crpyz2/" style="display:block"><img src="crpyz2/preview.jpg" alt="Spin density of the Cr(pyz)₂ monolayer: red lobes on chromium, blue lobes on the pyrazine nitrogen atoms" width="1400" height="640" loading="lazy" style="width:100%;height:auto;display:block;border-radius:4px"></a>
+ <div class="fig" id="crpyz">
+  <h3>Can a one-molecule-thick magnet survive room temperature?</h3>
+  <p class="cap">Cr(pyz)₂ is a predicted magnet made of chromium and organic rings. I recomputed it from first principles. Drag the temperature: every arrow is a spin in a live simulation with my calculated couplings.</p>
+  <div class="cr-stats">
+   <div><b>346 K</b><span>heat-capacity peak, 73 °C</span><i>paper: 342 K</i></div>
+   <div><b>1.71 eV</b><span>band gap with HSE06</span><i>paper: 1.72 eV</i></div>
+   <div><b>107 meV</b><span>coupling of Cr to each ring</span><i>paper: 108 meV</i></div>
+   <div><b>&lt; 1.5%</b><span>off in four magnetic energies</span><i>FM, AFM, FiM2, FiM3</i></div>
+  </div>
+  <div class="cr-two">
+   <div>
+    <canvas aria-label="Live simulation of the spins in an 8 by 8 cell sheet"></canvas>
+    <p class="note"><span style="color:#f0604f">Red</span>: along the net moment. <span style="color:#5b86ff">Blue</span>: against it. Large arrows are Cr, small arrows are rings.</p>
+   </div>
+   <div>
+    <label class="cr-t">Temperature <output></output><input type="range" min="10" max="700" step="5" value="100"></label>
+    <div class="seg" role="group" aria-label="Temperature presets"><button data-t="10">10 K</button><button data-t="300">Room, 300 K</button><button data-t="345">Peak, 345 K</button><button data-t="650">650 K</button></div>
+    <div class="cr-mt"></div>
+    <p class="note"><span class="cr-now"></span> Curves: my 40 × 40 run. A small sheet keeps more moment at high temperature, so 346 K is an estimate of the ordering scale.</p>
+   </div>
+  </div>
+  <div class="cr-two">
+   <div>
+    <a href="crpyz2/"><img src="crpyz2/preview.jpg?v=2" alt="Spin density of the Cr(pyz)₂ monolayer: red lobes on chromium, blue lobes on the pyrazine nitrogen atoms" width="1000" height="688" loading="lazy"></a>
+    <p class="note">Calculated spin density. Turn it in 3D on the project page.</p>
+   </div>
+   <div>
+    <div class="cr-bands"></div>
+    <p class="note">It is also a semiconductor. Added electrons enter a <span style="color:#f0604f">spin-up</span> band and added holes a <span style="color:#5b86ff">spin-down</span> band, so a gate could switch the spin of the current.</p>
+   </div>
+  </div>
   <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:18px">
-   <a href="crpyz2/" style="font-size:15px;background:var(--ink);color:var(--bg);border-radius:999px;padding:9px 22px;min-height:44px;text-decoration:none">Open the interactive page</a>
+   <a href="crpyz2/" style="font-size:15px;background:var(--ink);color:var(--bg);border-radius:999px;padding:9px 22px;min-height:44px;text-decoration:none">See every result, and what did not match</a>
    <a href="https://arxiv.org/abs/2106.01582" style="font-size:14px">Original paper</a>
   </div>
  </div>
@@ -272,6 +306,10 @@ drawFF();
 
 /* viz */
 $('vizBtn').addEventListener('click',()=>{$('vizSlot').outerHTML='<iframe src="viz/carrier.html" title="Perovskite carrier simulator" style="width:100%;height:min(88vh,860px);border:1px solid var(--rule);border-radius:4px;background:#fff" loading="lazy"></iframe><p class="note"><a href="viz/carrier.html" target="_blank" rel="noopener">Open full screen</a> · <a href="https://github.com/ShunHao0626/perovskite-carrier-viz">Source</a></p>'});
+
+/* Cr(pyz)2 summary, loaded on the first visit of the view */
+const loadCr=()=>{if(loadCr.done||location.hash!=='#interactive')return;loadCr.done=1;for(const f of ['data.js','teaser.js']){const s=document.createElement('script');s.src='crpyz2/'+f+'?v=2';s.async=false;document.body.append(s)}};
+addEventListener('hashchange',loadCr);loadCr();
 
 /* honours, skills */
 const hon=[["2025 – now","Beijing Government Scholarship (full)"],["2025","Chinese Ambassador Scholarship for Study in China"],["2025","M-Talents Summer School Scholarship, rated Excellent, Peking University"],["2025","Winning Prize, BIT Materials Heat Treatment Innovation Competition (campus round)"],["2024","Outstanding Student, Beijing Institute of Technology"],["2023 – 2025","BIT International Student Scholarship (full)"],["Jun – Jul 2025","Emerging Semiconductor Devices and Their Sustainable Innovations, Shanghai Jiao Tong University"]];

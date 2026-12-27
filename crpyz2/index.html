@@ -5,11 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cr(pyz)₂ monolayer: a first-principles reproduction</title>
 <meta name="description" content="An independent DFT and Monte Carlo reproduction of the room-temperature ferrimagnetic semiconductor Cr(pyrazine)2, with interactive structure, bands and magnetism.">
-<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="https://shunhao0626.github.io/favicon.svg?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
+<div class="bar"><nav class="wrap" aria-label="Site"><a class="me" href="https://shunhao0626.github.io/#home"><img src="https://shunhao0626.github.io/favicon.svg?v=4" alt="" width="24" height="24">Shun Hao Pang</a><a href="https://shunhao0626.github.io/#research">Research</a><a href="https://shunhao0626.github.io/#interactive">Interactive</a></nav></div>
 <header class="wrap">
-  <p class="by"><a href="https://shunhao0626.github.io/#research">Shun Hao Pang</a> · Computational materials project · December 2026</p>
+  <p class="by">Computational materials project · December 2026</p>
   <h1>Why can one sheet of Cr(pyrazine)₂ be both a strong magnet and a semiconductor?</h1>
   <p class="lead">I recomputed the predicted 2D magnet Cr(pyz)₂ from scratch with DFT and Monte Carlo. The magnetic order, the exchange constants, the band gap and the ordering temperature agree with the published prediction. This page shows my own data, the comparison, and what I could not reproduce.</p>
   <p>I first met this material in summer 2025, as a research assistant with Prof. Xiaojun Wu at the University of Science and Technology of China (USTC). His group co-authored the prediction.</p>
@@ -65,7 +70,7 @@
       <p>The two band edges carry opposite spins, which makes this a <b>bipolar magnetic semiconductor</b>. Added electrons enter a spin-up band, parallel to the Cr moment. Added holes enter a spin-down band, antiparallel to it. A gate voltage could therefore select the spin of the current.</p>
       <p>PBE+U gives the same band order but underestimates the gap. The screened hybrid functional HSE06 opens it to 1.71 eV.</p>
       <p class="note">“Up” is the direction of the Cr moment here, as in Figure 4a of the paper. The text of the paper uses the opposite labels.</p>
-      <figure><img src="img/doping_and_orbitals.png" alt="Bands with 0.05 electrons or holes per formula unit, and the band-edge orbitals"><figcaption>Doping by ±0.05 e per formula unit moves the Fermi level into one spin channel only (PBE+U).</figcaption></figure>
+      <figure><img src="img/doping_and_orbitals.png?v=2" alt="Bands with 0.05 electrons or holes per formula unit, and the band-edge orbitals"><figcaption>Doping by ±0.05 e per formula unit moves the Fermi level into one spin channel only (PBE+U).</figcaption></figure>
     </div>
   </div>
 </section>
@@ -73,10 +78,10 @@
 <section class="wrap">
   <h2>Stability</h2>
   <div class="two" id="stab">
-    <figure><img src="img/phonons.png" alt="Phonon dispersion without imaginary modes"><figcaption>Phonons of the 2×2 supercell. No imaginary mode appears on the path or on a 20×20 mesh.</figcaption></figure>
+    <figure><img src="img/phonons.png?v=2" alt="Phonon dispersion without imaginary modes"><figcaption>Phonons of the 2×2 supercell. No imaginary mode appears on the path or on a 20×20 mesh.</figcaption></figure>
     <div id="nebbox"></div>
-    <figure><img src="img/exfoliation.png" alt="Energy to lift one layer against the added separation, for two Li orders"><figcaption>Energy to lift one layer from a bulk model with LiCl between the layers. The result depends strongly on where Li sits, so it is an estimate.</figcaption></figure>
-    <figure><img src="img/molecular_dynamics.png" alt="Energy and temperature over 9 ps at 400 K, force check against DFT, and the last frame"><figcaption>Dynamics at 400 K for 9 ps in a 3×3 cell of 378 atoms, with a force field trained on DFT. No bond breaks. Panel c compares the forces with DFT on five snapshots.</figcaption></figure>
+    <figure><img src="img/exfoliation.png?v=2" alt="Energy to lift one layer against the added separation, for two Li orders"><figcaption>Energy to lift one layer from a bulk model with LiCl between the layers. The result depends strongly on where Li sits, so it is an estimate.</figcaption></figure>
+    <figure><img src="img/molecular_dynamics.png?v=2" alt="Energy and temperature over 9 ps at 400 K, force check against DFT, and the last frame"><figcaption>Dynamics at 400 K for 9 ps in a 3×3 cell of 378 atoms, with a force field trained on DFT. No bond breaks. Panel c compares the forces with DFT on five snapshots.</figcaption></figure>
   </div>
 </section>
 
@@ -106,6 +111,6 @@
 </section>
 </main>
 <footer class="wrap"><p>All curves come from my own calculations. Values from the paper appear only in the comparison table. 3D view: 3Dmol.js.</p></footer>
-<script src="vendor/3Dmol-min.js"></script><script src="data.js"></script><script src="app.js"></script>
+<script src="vendor/3Dmol-min.js"></script><script src="data.js?v=2"></script><script src="app.js?v=2"></script>
 </body>
 </html>
