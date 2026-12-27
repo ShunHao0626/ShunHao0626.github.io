@@ -1,10 +1,10 @@
 (() => {
 const D = window.DATA, S = D.summary, $ = id => document.getElementById(id);
-const UP = '#d62f2a', DN = '#2447c8', BOHR = 0.529177210903;
+const UP = '#f0604f', DN = '#5b86ff', BOHR = 0.529177210903;
 const f = (x, n) => x.toFixed(n).replace('-', '−');
 
 /* ---------- 3D structure ---------- */
-const viewer = $3Dmol.createViewer('mol', {backgroundColor: '#ffffff', antialias: true});
+const viewer = $3Dmol.createViewer('mol', {backgroundColor: '#1b1e22', antialias: true});
 const REP = 2;
 function xyz(s) {
   const L = [];
@@ -156,7 +156,7 @@ const num = (n, a, b, u, k) => [n, `${f(a, k)} ${u}`, `${f(b, k)} ${u}`, pct(a, 
 
 /* ---------- stability and limits ---------- */
 $('nebbox').innerHTML = D.neb_path
-  ? `<figure><img src="img/rotation_path.png?v=3" alt="Energy along the ring rotation path"><figcaption>Rotation path of the rings, C<sub>2h</sub> to D<sub>4h</sub>, for a single layer in the fixed D<sub>4h</sub> cell. The energy falls all the way, so this path has no barrier.</figcaption></figure>`
+  ? `<figure><img src="img/rotation_path.png?v=4" alt="Energy along the ring rotation path"><figcaption>Rotation path of the rings, C<sub>2h</sub> to D<sub>4h</sub>, for a single layer in the fixed D<sub>4h</sub> cell. The energy falls all the way, so this path has no barrier.</figcaption></figure>`
   : `<figure><img src="img/lattice_and_tilt.png" alt="Energy against lattice constant and ring tilt"><figcaption>The sheet relaxes to a = ${f(S.a_A, 3)} Å with rings tilted by about 44°.</figcaption></figure>`;
 [
   exf ? `The exfoliation energy uses an ordered bulk model, Cr(pyz)₂·LiCl, with Li and Cl sites that I inferred. A less stable Li order gives ${f(S.exfoliation_line_model_J_per_m2, 2)} J/m². The real crystal has partly filled Li and Cl sites and THF, and its exact structure was not available to me.` : 'I did not reproduce the exfoliation energy, because the bulk crystal structure was not available to me.',
