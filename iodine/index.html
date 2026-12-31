@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iodine interstitial in FAPbI₃ at room temperature</title>
+<meta name="description" content="First-principles molecular dynamics and hybrid-functional calculations of the neutral iodine interstitial in FAPbI3 at 300 K, with an interactive replay of the trajectories.">
+<link rel="icon" type="image/svg+xml" href="https://shunhao0626.github.io/favicon.svg?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div class="bar"><nav class="wrap" aria-label="Site"><a class="me" href="https://shunhao0626.github.io/#home"><img src="https://shunhao0626.github.io/favicon.svg?v=4" alt="" width="24" height="24">Shun Hao Pang</a><a href="https://shunhao0626.github.io/#research">Research</a><a href="https://shunhao0626.github.io/#interactive">Interactive</a></nav></div>
+<header class="wrap">
+  <p class="by">Computational materials project · December 2026</p>
+  <h1>Does a stray iodine still trap charge in a perovskite at room temperature?</h1>
+  <p class="lead">FAPbI₃ is a leading solar-cell perovskite. Static calculations say that an extra iodine atom in it is a deep trap. A molecular-dynamics study says that heat breaks its bonds and removes the trap. I ran 14 trajectories at 300 K to test this. In my calculations the bonds hold about 95% of the time, and the trapped hole stays with them.</p>
+  <p class="src">Studies tested: Zhang and Wei, <a href="https://doi.org/10.1103/PhysRevLett.128.136401">PRL 2022</a> · Chu and Li, <a href="https://doi.org/10.1021/prechem.5c00109">Precis. Chem.</a></p>
+</header>
+
+<main>
+<section class="wrap viewer" id="iodine" aria-labelledby="h-run">
+  <div class="stage"><canvas id="ioCv" role="img" aria-label="Moving lead and iodine atoms around the extra iodine; drag to rotate"></canvas>
+    <p class="hint">Drag to rotate</p></div>
+  <div class="panel">
+    <h2 id="h-run">Watch the iodine move</h2>
+    <p>The extra iodine binds two neighbours and forms a trimer. Three runs start from the same structure with different random seeds.</p>
+    <fieldset><legend>Simulation</legend><div class="seg"><button data-r="xy_2">Bond holds</button><button data-r="xy_1">Breaks, then re-forms</button><button data-r="xy_5">Still broken at the end</button></div></fieldset>
+    <dl class="read"><dt>Shortest I–I</dt><dd id="ioD"></dd><dt>Hole on the three iodines</dt><dd id="ioS"></dd></dl>
+    <canvas id="ioTr" role="img" aria-label="Shortest iodine–iodine distance against time"></canvas>
+    <div class="time"><div class="seg"><button id="ioPlay">Pause</button></div><input id="ioT" type="range" min="0" max="9000" step="20" value="0" aria-label="Time"><output id="ioOut" for="ioT">0.0 ps</output></div>
+  </div>
+  <p class="note" style="grid-column:1/-1;max-width:none;margin:0">Orange: the three closest iodines. Purple: other iodines, in octahedra around lead (light grey). Green: FA molecules, without hydrogen. Blue glow and dots: where the hole (the missing electron) sits, computed once per picosecond. A hollow dot means that the hole has spread out.</p>
+</section>
+
+<section class="wrap">
+  <h2>How often does the bond break?</h2>
+  <p>I followed the shortest I–I distance in 14 runs of 6 to 9.6 ps, from two starting structures (xy and zx) with seven random seeds each. A bond counts as broken when the 100 fs mean exceeds 3.6 Å. That is <b>4.9% of the 89.9 ps counted</b>. Seven runs never break. Long breaks appear in only two, so the uncertainty is large: resampling the runs gives about 1% to 12%.</p>
+  <figure class="full pan"><img src="img/fig3_bond_length.png?v=1" alt="Shortest iodine–iodine distance against time in 14 runs, with the broken share of each"><figcaption>Every run, with the broken share on the right. The first 0.5 ps is not counted. The shaded part of xy 5 was added after the break was seen, so it is not counted either.</figcaption></figure>
+</section>
+
+<section class="wrap">
+  <h2>What happens to the trapped hole?</h2>
+  <p>While the trimer holds, the hole sits on its three iodines. When it breaks, the hole spreads over the neighbouring atoms.</p>
+  <figure class="full pan"><img src="img/fig4_hole.png?v=1" alt="Hole distribution before and after the break, and the hole share in 75 snapshots"><figcaption>One run before (a) and after (b) the break. The circle area shows how much of the hole sits on each atom. Panel c collects 75 snapshots. Solid points were taken at preset times, open points were added later. All six broken snapshots come from two runs.</figcaption></figure>
+  <figure class="full pan"><img src="img/fig5_snapshots.png?v=1" alt="Hole share and hole level against the shortest iodine–iodine distance"><figcaption>The hole is localised in 68 of the 70 snapshots taken at preset times (a). Its level moves towards the valence band maximum (VBM) as the bond stretches (b).</figcaption></figure>
+</section>
+
+<section class="wrap">
+  <h2>Can the cheaper functional be trusted?</h2>
+  <p>The dynamics use PBE, which could make the bond too weak. I pulled the trimer apart step by step and compared PBE with a hybrid functional that includes spin–orbit coupling (HSE+SOC).</p>
+  <figure class="full pan"><img src="img/fig2_static_path.png?v=1" alt="Energy along two bond-breaking paths with PBE and HSE+SOC"><figcaption>With one k point the two methods seem to differ by about 0.2 eV. With 2×2×2 k points the difference falls to 0.03 eV (xy) and 0.01 eV (zx). PBE is therefore good enough for the bond strength on these paths.</figcaption></figure>
+</section>
+
+<section class="wrap">
+  <h2>Checks</h2>
+  <div class="two">
+    <figure><img src="img/figS3_controls.png?v=1" alt="Five control runs without spin polarisation or with heating from 10 K"><figcaption>Five control runs without spin polarisation, or heated from 10 K. The bond breaks more often in some of them (2% to 33%), but it also re-forms.</figcaption></figure>
+    <div>
+      <p>After a break the hole level depends on the size of the simulated crystal. I doubled the cell for two broken snapshots of run xy 1:</p>
+      <table class="small"><thead><tr><th>Snapshot</th><th>Atoms in cell</th><th>Level above VBM</th><th>Hole on trimer</th></tr></thead><tbody>
+      <tr><td>4.0 ps</td><td>97</td><td>0.60 eV</td><td>11%</td></tr><tr><td>4.0 ps</td><td>193</td><td>0.40 eV</td><td>7%</td></tr>
+      <tr><td>6.0 ps</td><td>97</td><td>0.53 eV</td><td>18%</td></tr><tr><td>6.0 ps</td><td>193</td><td>0.44 eV</td><td>5%</td></tr></tbody></table>
+      <p>The hole leaves the trimer in both cells. The depth still changes with cell size, so I do not quote a final value.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Comparison with earlier work</h2>
+  <div class="scroll"><table id="prior"><thead><tr><th>Study</th><th>Method</th><th>Finding for the iodine interstitial</th></tr></thead><tbody>
+  <tr><td><a href="https://doi.org/10.1103/PhysRevLett.128.136401">Zhang and Wei, 2022</a></td><td>static, HSE+SOC</td><td>efficient recombination centre</td></tr>
+  <tr><td><a href="https://doi.org/10.1021/prechem.5c00109">Chu and Li</a></td><td>PBE dynamics, 4 ps</td><td>level falls below the VBM from 200 K, trap disappears</td></tr>
+  <tr><td>This work</td><td>PBE dynamics, 14 runs, with HSE+SOC on 79 snapshots</td><td>mostly a localised deep level at 300 K, shallower while the bond is broken</td></tr></tbody></table></div>
+  <p class="note" style="margin-top:14px">I do not know why the two dynamics studies differ. One possibility is that the trimer swaps members: if only the first few iodines are followed, a swap looks like a break. I could not test this without the original trajectories.</p>
+</section>
+
+<section class="wrap">
+  <h2>Problems I had to solve</h2>
+  <dl>
+    <dt>The lattice moved with the defect</dt><dd>Free relaxations did not converge, because the FA molecules turned and changed the whole cell. I fixed one set of FA positions for all static comparisons.</dd>
+    <dt>One k point gave the wrong answer</dt><dd>At Γ alone, PBE seemed to underestimate the bond strength by 0.2 eV. A 2×2×2 mesh removed almost all of this difference.</dd>
+    <dt>The trimer changes its members</dt><dd>A fixed pair of iodines can separate while a trimer still exists. I search for the closest three iodines again at every step.</dd>
+    <dt>A delocalised hole could be a numerical accident</dt><dd>I restarted three snapshots from a localised hole. All of them returned to the same solution within 6 meV.</dd>
+  </dl>
+</section>
+
+<section class="wrap">
+  <h2>Limits</h2>
+  <ul>
+    <li>I did not calculate capture rates, so I cannot say how fast this defect causes recombination.</li>
+    <li>The average gap of the snapshots is 2.96 eV, far above the 1.5 eV used to calibrate the functional. I have not run a defect-free crystal at 300 K to find the reason. Only trends in the level are meaningful, not absolute depths.</li>
+    <li>Snapshots from one run are correlated, so 70 snapshots are not 70 independent samples.</li>
+    <li>Runs of 6 to 9.6 ps cannot show slower events. Only the neutral charge state was simulated.</li>
+  </ul>
+</section>
+
+<section class="wrap">
+  <h2>Method</h2>
+  <p>VASP 6.5.0. The cell holds 2×2×2 cubic units of FAPbI₃ and one extra iodine (97 atoms). The dynamics use spin-polarised PBE+D3 at the Γ point, with a Langevin thermostat at 300 K. The snapshots use HSE+SOC with 52% exact exchange, which gives a gap of 1.5 eV for the static crystal.</p>
+</section>
+</main>
+<footer class="wrap"><p>All figures come from my own calculations. This work has not been peer reviewed.</p></footer>
+<script src="teaser.js?v=1"></script>
+</body>
+</html>
