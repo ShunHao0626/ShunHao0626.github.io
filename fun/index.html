@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SH · Fun</title>
+<meta name="description" content="First-principles calculations that Shun Hao Pang runs in his spare time.">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../iodine/style.css?v=2">
+<style>#fgtCv{width:100%;aspect-ratio:1.3;display:block;touch-action:pan-y;cursor:grab}.status{display:inline-block;font-size:13px;color:var(--acc2);border:1px solid var(--line);border-radius:999px;padding:2px 11px;margin:0 0 12px}sub{font-size:.62em;line-height:0;vertical-align:-.2em}.viewer>.note{grid-column:1/-1;max-width:none;margin:0}</style>
+</head>
+<body>
+<div class="bar"><nav class="wrap" aria-label="Site"><a class="me" href="../#home"><img src="../favicon.svg?v=4" alt="" width="24" height="24">Shun Hao Pang</a><div class="links"><a href="../#home">Home</a><a href="../#research">Research</a><a href="../#experience">Experience</a><a class="on" href="../fun/">Fun</a><a href="../#life">Life</a></div></nav></div>
+<header class="wrap">
+  <h1 style="margin-top:0;margin-bottom:10px">Fun</h1>
+  <p class="lead" style="color:var(--mute)">First-principles calculations I run in my spare time.</p>
+</header>
+
+<main>
+<section class="wrap viewer" id="iodine" aria-labelledby="h-io">
+  <div class="stage"><canvas id="ioCv" role="img" aria-label="Moving lead and iodine atoms around the extra iodine; drag to rotate"></canvas>
+    <p class="hint">Drag to rotate</p></div>
+  <div class="panel">
+    <h2 id="h-io">Follow a stray iodine at room temperature</h2>
+    <p>FAPbI₃ is the perovskite used in many solar cells. An extra iodine atom in it bonds to its neighbours and can trap charge. In my 14 first-principles simulations at 300 K, the bond is intact about 95% of the time. Three of them are shown here.</p>
+    <div class="seg" role="group" aria-label="Choose a simulation" style="margin-bottom:14px"><button data-r="xy_2">Bond holds</button><button data-r="xy_1">Breaks, then re-forms</button><button data-r="xy_5">Still broken at the end</button></div>
+    <dl class="read"><dt>Shortest I–I</dt><dd id="ioD"></dd><dt>Hole on the three iodines</dt><dd id="ioS"></dd></dl>
+    <canvas id="ioTr" role="img" aria-label="Shortest iodine–iodine distance against time"></canvas>
+    <div class="time"><div class="seg"><button id="ioPlay">Pause</button></div><input id="ioT" type="range" min="0" max="9000" step="20" value="0" aria-label="Time"><output id="ioOut" for="ioT">0.0 ps</output></div>
+  </div>
+  <p class="note">Orange: the three closest iodines. Purple: the other iodines, which form octahedra around lead (light grey). Green: FA molecules in the cages, without hydrogen. Blue glow and dots: where the missing electron (the hole) sits, computed once per picosecond; a hollow dot means it has spread out. <a href="../iodine/">All results and figures</a></p>
+</section>
+
+<section class="wrap viewer" id="fgt" aria-labelledby="h-fgt">
+  <div class="stage"><canvas id="fgtCv" role="img" aria-label="Atoms of a Fe₃GaTe₂ / WSe₂ / Fe₃GaTe₂ junction; drag to rotate"></canvas>
+    <p class="hint">Drag to rotate</p></div>
+  <div class="panel">
+    <span class="status">Work in progress</span>
+    <h2 id="h-fgt">Iron defects in a magnetic tunnel junction</h2>
+    <p>A magnetic Fe₃GaTe₂ layer sits on each side of a single WSe₂ layer. In my model, iron defects lower the tunnel magnetoresistance.</p>
+    <div class="seg" role="group" aria-label="Choose a structure"><button data-s="clean">No defect</button><button data-s="extra">Extra iron</button></div>
+  </div>
+  <p class="note">Orange: iron. Blue: tellurium. Green: gallium. Light grey: tungsten. Yellow: selenium. The ring marks the extra iron, which repeats with the simulation cell. Both structures are relaxed with DFT.</p>
+</section>
+
+<section class="wrap" id="pa">
+  <span class="status">Running</span>
+  <h2 style="margin:0">Phosphonic acid molecules at the NiO<sub>x</sub> and perovskite interfaces</h2>
+</section>
+</main>
+<footer class="wrap"><p>All figures come from my own calculations. This work has not been peer reviewed.</p></footer>
+<script src="../iodine/teaser.js?v=1"></script>
+<script src="fgt.js?v=1"></script>
+</body>
+</html>

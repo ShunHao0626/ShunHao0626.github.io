@@ -41,7 +41,6 @@ nav a{color:var(--soft);padding:17px 0;border-bottom:2px solid transparent}nav a
  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-20px;margin-right:-20px;padding:0 20px 2px}
  .chips::-webkit-scrollbar{display:none}.chips button{flex:none}
  .proj h3{font-size:19px}
- .fig h3{font-size:21px}
  #lb{max-width:100vw}
 }
 </style>
@@ -49,7 +48,7 @@ nav a{color:var(--soft);padding:17px 0;border-bottom:2px solid transparent}nav a
 <body>
 <header><nav class="wrap" aria-label="Sections">
  <a class="me" href="#home" data-v="home" style="display:flex;align-items:center;gap:10px"><img src="favicon.svg?v=4" alt="" width="24" height="24" style="border-radius:6px">Shun Hao Pang</a>
- <div class="links"><a href="#home" data-v="home">Home</a><a href="#research" data-v="research">Research</a><a href="#interactive" data-v="interactive">Interactive</a><a href="#experience" data-v="experience">Experience</a><a href="#life" data-v="life">Life</a><a href="#contact" data-v="contact">Contact</a></div>
+ <div class="links"><a href="#home" data-v="home">Home</a><a href="#research" data-v="research">Research</a><a href="#experience" data-v="experience">Experience</a><a href="fun/">Fun</a><a href="#life" data-v="life">Life</a></div>
 </nav></header>
 
 <main id="top" style="min-height:calc(100vh - 140px)">
@@ -58,12 +57,12 @@ nav a{color:var(--soft);padding:17px 0;border-bottom:2px solid transparent}nav a
   <h1 style="font-size:clamp(40px,6vw,56px)">Shun Hao Pang</h1>
   <p style="font-family:Newsreader,Georgia,serif;font-size:21px;color:var(--soft);margin:10px 0 26px;line-height:1.35">Materials, interfaces and the devices built on them</p>
   <p style="margin:0 0 14px">I am a final-year undergraduate in Materials Science and Engineering at Beijing Institute of Technology. I have worked on LT-STM of NbSe₂ heterostructures, spin–orbit-torque switching in (Ga,Mn)As, MOSFET compact models, first-principles calculations and flexible perovskite solar cells.</p>
-  <p style="margin:0 0 22px">Next, I hope to study the controlled growth of layered semiconductors and mixed-dimensional heterostructures. <span style="color:var(--acc2)">I am looking for PhD positions starting in Fall 2027.</span></p>
+  <p style="margin:0 0 22px">Next, I hope to study the controlled growth of layered semiconductors and mixed-dimensional heterostructures. <span style="color:var(--acc2)">I am looking for PhD positions starting in Fall 2027.</span> I am glad to hear from researchers working on two-dimensional materials and semiconductor devices.</p>
   <p style="margin:0;font-size:14.5px;display:flex;flex-wrap:wrap;gap:6px 22px">
    <a href="mailto:shunhaopang040626@gmail.com">shunhaopang040626@gmail.com</a>
    <a href="https://github.com/ShunHao0626">GitHub</a>
-   <span style="color:var(--soft)">Beijing, China</span>
   </p>
+  <p style="margin:6px 0 0;font-size:14.5px;color:var(--soft)">School of Materials Science and Engineering, Beijing Institute of Technology, Beijing, China</p>
  </div>
  <figure style="margin:0">
   <canvas id="moire" style="width:100%;aspect-ratio:1.1;display:block;cursor:grab;touch-action:pan-y" aria-label="Two stacked hexagonal lattices; drag or use the slider to change the twist angle and watch the moiré pattern"></canvas>
@@ -93,9 +92,10 @@ nav a{color:var(--soft);padding:17px 0;border-bottom:2px solid transparent}nav a
 .proj .tools{font-size:13.5px;color:var(--faint);margin-top:8px}
 .proj .more{font-size:14px;margin-top:8px;display:flex;gap:18px;flex-wrap:wrap}
 .proj[hidden]{display:none}
-.fig{padding:10px 0 40px}
-.fig h3{font-size:24px;margin-bottom:6px}
+.fig{padding:26px 0 14px}
+.fig h4{font:400 20px/1.2 Newsreader,Georgia,serif;margin:0 0 6px}
 .fig .cap{color:var(--soft);font-size:15px;max-width:60ch;margin:0 0 18px}
+.fig .note{margin-top:10px;max-width:none}
 .seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .note{font-size:13px;color:var(--faint);margin-top:10px}
 .bars{display:grid;gap:12px;max-width:640px}
@@ -121,17 +121,12 @@ nav a{color:var(--soft);padding:17px 0;border-bottom:2px solid transparent}nav a
 
 <section data-view="research" class="band first" id="v-research"><div class="wrap">
  <h2>Research</h2>
- <p class="intro">My work so far runs from the material itself, through its interfaces and transport, to the device. Filter by theme to see each project.</p>
+ <p class="intro">My work so far runs from the material itself, through its interfaces and transport, to the device. Filter by theme to see each project. The interactive figures are built from my own data and code.</p>
  <div class="chips" id="chips" role="group" aria-label="Filter projects by theme"></div>
  <div id="projects"></div>
-</div></section>
-
-<section data-view="interactive" class="band first" id="v-interactive"><div class="wrap">
- <h2>Interactive</h2>
- <p class="intro">Figures you can explore, built from my own data and code.</p>
-
- <div class="fig">
-  <h3>Four shapes of early perovskite degradation</h3>
+ <div hidden>
+ <div class="fig" id="figCl">
+  <h4>Four shapes of early perovskite degradation</h4>
   <p class="cap">1,842 literature-mined stability curves over the first 200 h, normalised by amplitude and clustered into four exploratory shapes. Faint lines are sample curves; the dark line is the median.</p>
   <div class="seg" id="clSeg" role="group" aria-label="Choose a cluster"></div>
   <svg id="clPlot" width="100%" height="280" role="img" aria-label="Normalised degradation curves for the selected cluster"></svg>
@@ -139,16 +134,16 @@ nav a{color:var(--soft);padding:17px 0;border-bottom:2px solid transparent}nav a
   <p class="note" id="clNote"></p>
  </div>
 
- <div class="fig">
-  <h3>When a high R² hides a poor surrogate</h3>
+ <div class="fig" id="figFF">
+  <h4>When a high R² hides a poor surrogate</h4>
   <p class="cap">A PyTorch MLP trained on BSIM-CMG simulations of a 15 nm-class FinFET. Switch metrics to see that a near-perfect R² sits beside large relative errors, especially when extrapolating to 125 °C.</p>
   <div class="seg" id="ffSeg" role="group" aria-label="Choose a metric"></div>
   <div class="bars" id="ffBars"></div>
   <p class="note">Means over three seeds on held-out data. MAPE counts points with |I<sub>ds</sub>| above 1 µA.</p>
  </div>
 
- <div class="fig">
-  <h3>Carriers in an inverted perovskite cell</h3>
+ <div class="fig" id="figViz">
+  <h4>Carriers in an inverted perovskite cell</h4>
   <p class="cap">A Monte Carlo view of an ITO / NiOₓ / perovskite / C₆₀ / BCP / Ag device: light makes electron–hole pairs that drift, diffuse, recombine or reach their contact, while the band diagram and J–V curve update.</p>
   <div id="vizSlot" style="border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:28px 0;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center">
    <button id="vizBtn" style="font:inherit;font-size:15px;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:11px 22px;cursor:pointer;min-height:44px">Open the simulator</button>
@@ -158,7 +153,7 @@ nav a{color:var(--soft);padding:17px 0;border-bottom:2px solid transparent}nav a
  </div>
 
  <div class="fig" id="crpyz">
-  <h3>Heat a one-molecule-thick magnet</h3>
+  <h4>Heat a one-molecule-thick magnet</h4>
   <p class="cap">Cr(pyz)₂, recomputed from first principles. Its heat capacity peaks at 346 K and its band gap is 1.71 eV; the published prediction gives 342 K and 1.72 eV.</p>
   <canvas id="crCv" style="width:100%;display:block;touch-action:pan-y;cursor:crosshair" aria-label="Live simulation of the spins in a Cr(pyz)₂ sheet; use the slider to change the temperature"></canvas>
   <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:14px;font-size:14px">
@@ -169,27 +164,8 @@ nav a{color:var(--soft);padding:17px 0;border-bottom:2px solid transparent}nav a
   </div>
   <p class="note">Large arrows are chromium, small arrows are pyrazine rings. The sheet keeps <span id="crM" style="font-variant-numeric:tabular-nums">100%</span> of its moment. Point at it to heat one spot. <a href="crpyz2/">All results</a> · <a href="https://arxiv.org/abs/2106.01582">Original paper</a></p>
  </div>
-
- <div class="fig" id="iodine">
-  <h3>Follow a stray iodine at room temperature</h3>
-  <p class="cap">FAPbI₃ is the perovskite used in many solar cells. An extra iodine atom in it bonds to its neighbours and can trap charge. In my 14 first-principles simulations at 300 K, the bond is intact about 95% of the time. Three of them are shown here.</p>
-  <div class="seg" role="group" aria-label="Choose a simulation"><button data-r="xy_2">Bond holds</button><button data-r="xy_1">Breaks, then re-forms</button><button data-r="xy_5">Still broken at the end</button></div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px 36px;align-items:center">
-   <canvas id="ioCv" style="width:100%;aspect-ratio:1;max-height:440px;display:block;touch-action:pan-y;cursor:grab" role="img" aria-label="Moving lead and iodine atoms around the extra iodine; drag to rotate"></canvas>
-   <div>
-    <dl style="display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0 0 14px;font-size:14px;font-variant-numeric:tabular-nums"><dt style="color:var(--soft)">Shortest I–I</dt><dd id="ioD" style="margin:0"></dd><dt style="color:var(--soft)">Hole on the three iodines</dt><dd id="ioS" style="margin:0"></dd></dl>
-    <canvas id="ioTr" style="width:100%;height:170px;display:block;cursor:pointer" role="img" aria-label="Shortest iodine–iodine distance against time"></canvas>
-    <div style="display:flex;align-items:center;gap:8px 16px;margin-top:10px;font-size:14px">
-     <div class="seg" style="margin:0"><button id="ioPlay" style="min-width:5.4em">Pause</button></div>
-     <input id="ioT" type="range" min="0" max="9000" step="20" value="0" aria-label="Time" style="flex:1 1 120px;accent-color:var(--acc);min-height:32px">
-     <output id="ioOut" for="ioT" style="font-variant-numeric:tabular-nums;min-width:3.6em">0.0 ps</output>
-    </div>
-   </div>
-  </div>
-  <p class="note">Orange: the three closest iodines. Purple: the other iodines, which form octahedra around lead (light grey). Green: FA molecules in the cages, without hydrogen. Blue glow and dots: where the missing electron (the hole) sits, computed once per picosecond; a hollow dot means it has spread out. <a href="iodine/">All results and figures</a></p>
  </div>
 </div></section>
-
 
 <section data-view="experience" class="band first" id="v-experience"><div class="wrap">
  <h2>Education and honours</h2>
@@ -211,14 +187,8 @@ nav a{color:var(--soft);padding:17px 0;border-bottom:2px solid transparent}nav a
  <p id="lbCap" style="margin:10px 2px 0;font-size:14px;color:#cfd3d8"></p>
 </dialog>
 <style>#lb::backdrop{background:rgba(8,9,11,.88)}#gal figure{margin:0 0 18px;break-inside:avoid;cursor:zoom-in}#gal img{width:100%;height:auto;display:block;border-radius:4px;transition:opacity .2s}#gal figure:hover img{opacity:.88}#gal figcaption{font-size:13.5px;color:var(--soft);margin-top:7px}</style>
-<section data-view="contact" class="band first" id="v-contact"><div class="wrap" style="padding-bottom:40px">
- <h2>Contact</h2>
- <p style="margin:14px 0 4px">I am glad to hear from researchers working on two-dimensional materials and semiconductor devices.</p>
- <p style="margin:0 0 4px">Email <a href="mailto:shunhaopang040626@gmail.com">shunhaopang040626@gmail.com</a></p>
- <p style="margin:0;color:var(--soft)">School of Materials Science and Engineering, Beijing Institute of Technology</p>
-</div></section>
 </main>
-<footer style="border-top:1px solid var(--rule)"><div class="wrap" style="padding:20px 22px;font-size:13px;color:var(--faint)">© 2026 Shun Hao Pang · Updated December 2026</div></footer>
+<footer style="border-top:1px solid var(--rule)"><div class="wrap" style="padding:20px 22px;font-size:13px;color:var(--faint)">© 2026 Shun Hao Pang · Updated January 2027</div></footer>
 
 <script>
 {
@@ -258,16 +228,17 @@ $('newsList').innerHTML=news.map(n=>`<dt>${n[0]}</dt><dd>${n[1]}</dd>`).join('')
 /* projects */
 const themes={all:"All",qm:"Quantum materials and spintronics",dev:"Devices and modelling",pv:"Perovskite photovoltaics"};
 const proj=[
- {th:["pv"],w:"May 2026 – present",t:"Flexible perovskite solar cells and degradation analysis",o:"Project team leader · Beijing Institute of Technology · Assoc. Prof. Cheng Zhu",p:"I lead a project on flexible inverted p–i–n cells for near-space use, targeting efficiency, bending durability and degradation. Alongside the devices, I built reproducible workflows for literature and experimental stability data and clustered 1,842 curves into four exploratory degradation shapes.",k:"Glovebox processing · J–V characterisation · K-means, SOM, DTW",l:[["See the clusters","#interactive"]]},
+ {th:["pv"],w:"May 2026 – present",t:"Flexible perovskite solar cells and degradation analysis",o:"Project team leader · Beijing Institute of Technology · Assoc. Prof. Cheng Zhu",p:"I lead a project on flexible inverted p–i–n cells for near-space use, targeting efficiency, bending durability and degradation. Alongside the devices, I built reproducible workflows for literature and experimental stability data and clustered 1,842 curves into four exploratory degradation shapes.",k:"Glovebox processing · J–V characterisation · K-means, SOM, DTW",f:["figCl","figViz"]},
  {th:["qm"],w:"Oct 2025 – Sep 2026",t:"Heterophase NbSe₂ heterostructures",o:"Undergraduate researcher · Beijing Institute of Technology · Assoc. Prof. Quanzhen Zhang",p:"I studied lateral and vertically stacked H/T-NbSe₂ heterostructures by low-temperature STM, focusing on phase-dependent structure at the heterointerface. I ran the instrument hands-on, from tip approach and conditioning to constant-current imaging.",k:"LT-STM"},
- {th:["dev"],w:"Sep 2025 – Apr 2026",t:"MOSFET model benchmarking and a FinFET surrogate",o:"Remote research assistant · Shanghai Jiao Tong University · Assoc. Prof. Yongfu Li",p:"I integrated FreePDK45, SKY130, GF180MCU and BSIM models into a Python and ngspice benchmark, ran DC, AC, transient and noise analyses, and traced cross-PDK discrepancies. I also trained a neural-network surrogate for FinFET drain current and tested where it fails.",k:"ngspice · BSIM · PyTorch",l:[["spice-model-benchmark","https://github.com/ShunHao0626/spice-model-benchmark"],["finfet-ids-surrogate","https://github.com/ShunHao0626/finfet-ids-surrogate"]]},
- {th:["qm"],w:"Jul – Aug 2025",t:"DFT and AI for science on 2D materials",o:"Undergraduate research assistant · University of Science and Technology of China · Prof. Xiaojun Wu",p:"I calculated relaxed structures and band structures of 2D Cr(pyz)₂ and graphene with VASP, reproducing published results. I also built a literature-mining pipeline over about 1,450 conductive-MOF papers into a source-verified database.",k:"VASP · Materials Studio · Python",l:[["Cr(pyz)₂ reproduction","crpyz2/"],["Wu group website","http://staff.ustc.edu.cn/~xjwu/index.html"],["ecmof-pipeline","https://github.com/ShunHao0626/ecmof-pipeline"]]},
+ {th:["dev"],w:"Sep 2025 – Apr 2026",t:"MOSFET model benchmarking and a FinFET surrogate",o:"Remote research assistant · Shanghai Jiao Tong University · Assoc. Prof. Yongfu Li",p:"I integrated FreePDK45, SKY130, GF180MCU and BSIM models into a Python and ngspice benchmark, ran DC, AC, transient and noise analyses, and traced cross-PDK discrepancies. I also trained a neural-network surrogate for FinFET drain current and tested where it fails.",k:"ngspice · BSIM · PyTorch",l:[["spice-model-benchmark","https://github.com/ShunHao0626/spice-model-benchmark"],["finfet-ids-surrogate","https://github.com/ShunHao0626/finfet-ids-surrogate"]],f:["figFF"]},
+ {th:["qm"],w:"Jul – Aug 2025",t:"DFT and AI for science on 2D materials",o:"Undergraduate research assistant · University of Science and Technology of China · Prof. Xiaojun Wu",p:"I calculated relaxed structures and band structures of 2D Cr(pyz)₂ and graphene with VASP, reproducing published results. I also built a literature-mining pipeline over about 1,450 conductive-MOF papers into a source-verified database.",k:"VASP · Materials Studio · Python",l:[["Cr(pyz)₂ reproduction","crpyz2/"],["Wu group website","http://staff.ustc.edu.cn/~xjwu/index.html"],["ecmof-pipeline","https://github.com/ShunHao0626/ecmof-pipeline"]],f:["crpyz"]},
  {th:["qm"],w:"Dec 2024 – Sep 2025",t:"Spin–orbit-torque switching in (Ga,Mn)As",o:"Undergraduate researcher · Beijing Institute of Technology · Prof. Miao Jiang",p:"I fabricated Hall-bar devices from MBE-grown (Ga,Mn)As films and measured anomalous Hall responses along [100] and [010]. Along [010] I observed current-induced switching at 60 and 70 K without an assist field, and analysed it against Dresselhaus- and Rashba-like effective fields.",k:"UV lithography · Ar-ion milling · wire bonding · magnetotransport · VSM"}
 ];
 let cur='all';
 function renderChips(){$('chips').innerHTML=Object.entries(themes).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k===cur}">${v}</button>`).join('')}
-function renderProj(){$('projects').innerHTML=proj.map(p=>`<article class="proj"${cur==='all'||p.th.includes(cur)?'':' hidden'}><div class="when">${p.w}</div><div><h3>${p.t}</h3><div class="who">${p.o}</div><p>${p.p}</p><div class="tools">${p.k}</div>${p.l?`<div class="more">${p.l.map(x=>`<a href="${x[1]}">${x[0]}</a>`).join('')}</div>`:''}</div></article>`).join('')}
-$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;renderChips();renderProj()});
+function renderProj(){$('projects').innerHTML=proj.map(p=>`<article class="proj"><div class="when">${p.w}</div><div><h3>${p.t}</h3><div class="who">${p.o}</div><p>${p.p}</p><div class="tools">${p.k}</div>${p.l?`<div class="more">${p.l.map(x=>`<a href="${x[1]}">${x[0]}</a>`).join('')}</div>`:''}</div></article>`).join('');proj.forEach((p,i)=>p.f?.forEach(f=>$('projects').children[i].lastElementChild.append($(f))))}
+function filterProj(){proj.forEach((p,i)=>$('projects').children[i].hidden=cur!=='all'&&!p.th.includes(cur))}
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;renderChips();filterProj()});
 renderChips();renderProj();
 
 /* clusters */
@@ -295,8 +266,8 @@ drawFF();
 /* viz */
 $('vizBtn').addEventListener('click',()=>{$('vizSlot').outerHTML='<iframe src="viz/carrier.html" title="Perovskite carrier simulator" style="width:100%;height:min(88vh,860px);border:1px solid var(--rule);border-radius:4px;background:#fff" loading="lazy"></iframe><p class="note"><a href="viz/carrier.html" target="_blank" rel="noopener">Open full screen</a> · <a href="https://github.com/ShunHao0626/perovskite-carrier-viz">Source</a></p>'});
 
-/* Cr(pyz)2 sheet and iodine trajectories, loaded on the first visit of the view */
-const loadCr=()=>{if(loadCr.done||location.hash!=='#interactive')return;loadCr.done=1;for(const u of ['crpyz2/teaser.js?v=3','iodine/teaser.js?v=1']){const s=document.createElement('script');s.src=u;document.body.append(s)}};
+/* Cr(pyz)2 sheet, loaded on the first visit of the view */
+const loadCr=()=>{if(loadCr.done||location.hash!=='#research')return;loadCr.done=1;const s=document.createElement('script');s.src='crpyz2/teaser.js?v=3';document.body.append(s)};
 addEventListener('hashchange',loadCr);loadCr();
 
 /* honours, skills */
@@ -311,8 +282,8 @@ const lb=$('lb');
 $('gal').addEventListener('click',e=>{if(e.target.closest('a'))return;const f=e.target.closest('figure');if(!f)return;const g=gal[+f.dataset.i];$('lbImg').src=g[0];$('lbImg').alt=g[1];$('lbCap').textContent=g[1];try{lb.showModal()}catch{lb.setAttribute('open','')}});
 lb.addEventListener('click',()=>lb.close());
 /* views */
-const views=['home','research','interactive','experience','life','contact'];
-function route(){const h=location.hash.slice(1),v=views.includes(h)?h:'home';
+const views=['home','research','experience','life'],moved={interactive:'#research',contact:'#home',fun:'fun/'};
+function route(){const h=location.hash.slice(1);if(moved[h]){location.replace(moved[h]);return}const v=views.includes(h)?h:'home';
  document.querySelectorAll('[data-view]').forEach(el=>el.hidden=el.dataset.view!==v);
  document.querySelectorAll('nav a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v&&!a.classList.contains('me')));document.querySelector('nav .links a.on')?.scrollIntoView({block:'nearest',inline:'center'});
  window.scrollTo(0,0);document.title=v==='home'?'SH':'SH · '+v[0].toUpperCase()+v.slice(1)}
